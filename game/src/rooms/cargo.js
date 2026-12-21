@@ -2,7 +2,6 @@ import {kennelBank,packingCase} from '../props/crates.js'
 import {bilgePump} from '../props/pump.js'
 import {raftWinch} from '../props/davit.js'
 import {lifering} from '../props/lifeRing.js'
-import {risingWater} from '../props/flood.js'
 import {pinboard} from '../props/pinboard.js'
 import {holdBoards} from '../clues/cargo.js'
 import {conduit} from '../props/conduits.js'
@@ -12,7 +11,6 @@ export function cargoHold([front,right,back,left]){
     const pump=bilgePump(front)
     raftWinch(front)
     lifering(front,0,228,35)
-    const flood=risingWater(front)
     for(const side of [-1,1]){
         conduit(front,side*130,185,34,367,12,true,'red')
         packingCase(back,side*182,55,74,'DECK')
@@ -24,9 +22,8 @@ export function cargoHold([front,right,back,left]){
         const [title,...lines]=holdBoards[id]
         pinboard(wall,0,186,id,title,lines,151,138)
     }
-    return (s,t)=>{
+    return s=>{
         kennels(s.flags.dog)
         pump(s)
-        flood(s.flags.tag,t)
     }
 }

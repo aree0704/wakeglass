@@ -1,4 +1,5 @@
 import {ambientContact} from './contact.js'
+import {seaSurface} from '../sea/surface.js'
 export const grade=`
 uniform sampler2D image;
 uniform sampler2D outlines;
@@ -13,6 +14,7 @@ float mask(vec2 offset){
 vec3 colorAt(vec2 uv){
     return texture2D(image,uv).rgb;
 }
+`+seaSurface+`
 void main(){
     vec3 center=colorAt(uv0);
     vec3 bloom=vec3(0.);
@@ -27,7 +29,7 @@ void main(){
         bloom+=max(vec3(0.),colorAt(uv0+dir*texel*5.)-.77)*.042;
         bloom+=max(vec3(0.),colorAt(uv0+dir*texel*12.)-.77)*.024;
     }
-    vec3 col=mix(center,mean,.25)*contact(uv0)+bloom;
+    vec3 col=flood(mix(center,mean,.25)*contact(uv0)+bloom);
     col*=1.0-.95*pow(length(uv0-.5),2.);
     col=col*(2.51*col+.03)/(col*(2.43*col+.59)+.14);
     col=pow(max(vec3(0.),col),vec3(.49));

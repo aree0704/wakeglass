@@ -1,13 +1,13 @@
-import {enableDialDrag} from "./input/dialDrag.js"
+import {enableDialDrag} from './input/dialDrag.js'
 import {journalScreen} from './screens/journal.js'
 import {optionsScreen} from './screens/options.js'
 import {storage} from './progress/checkpoint.js'
 import {voices} from './journal/voices.js'
-import {feedback,recoil} from "./ui/feedback.js"
-import {requestHint} from "./hints/nudge.js"
-import {advanceTime} from "./progress/clock.js"
-import {resolutionGovernor} from "./engine/resolution.js"
-import {straightKey} from "./input/telegraph.js"
+import {feedback,keyMotion} from './ui/feedback.js'
+import {requestHint} from './hints/nudge.js'
+import {advanceTime} from './progress/clock.js'
+import {resolutionGovernor} from './engine/resolution.js'
+import {straightKey} from './input/telegraph.js'
 import {startChapter} from './progress/state.js'
 import {act} from './progress/actions.js'
 import {record,records,save} from './progress/records.js'
@@ -15,7 +15,7 @@ import {buildRoom} from './rooms/build.js'
 import {createRenderer} from './engine/renderer.js'
 import {helm} from './camera/motion.js'
 import {environment} from './lighting/fixtures.js'
-import {drawHud} from './ui/hud.js'
+import {drawHud,refreshClocks} from './ui/hud.js'
 import {focusPanel} from './ui/panel.js'
 import {notify,tooltip} from './ui/notifications.js'
 import {inspector} from './inventory/inspector.js'
@@ -25,15 +25,16 @@ import {ending} from './screens/ending.js'
 import {picker} from './input/picking.js'
 import {shortcut} from './input/shortcuts.js'
 import {sound,ambience} from './audio/mixer.js'
-import {stageShot} from "./progress/voyage.js"
-import {chapterBoard} from "./screens/chapters.js"
-import {thumbnails} from "./screens/thumbnails.js"
+import {stageShot} from './progress/voyage.js'
+import {chapterBoard} from './screens/chapters.js'
+import {thumbnails} from './screens/thumbnails.js'
 import {resetSeed} from './engine/random.js'
+import {stageOf} from './sea/stages.js'
 async function boot(){
     await Promise.all(['16px Mono','16px Type','16px Hand','bold 16px Hand'].map(font=>document.fonts.load(font)))
     const params=new URLSearchParams(location.search)
     const shot=params.get('shot')
-    const test=params.has("playtest")
+    const test=params.has('playtest')
     const store=storage(test||shot)
     const settings=shot?{}:store.read('options')||{}
     let saved=shot?null:store.read('watch')
@@ -58,7 +59,7 @@ async function boot(){
     function checkpoint(){
         if(shot||!playing) return
         saved=s
-        return store.write('watch',s)
+        return store.write('watch',{...s,held:false})
     }
     function resize(){
         scale=resolution.fit()
@@ -69,7 +70,7 @@ async function boot(){
         drawHud(s)
         inspector(s,spin)
         document.querySelector('#focus').innerHTML=focusPanel(s)
-        if(screen==="board"&&!photos){
+        if(screen==='board'&&!photos){
             photos=thumbnails(display,getRoom,3)
             resize()
             frame(1)
@@ -87,41 +88,47 @@ async function boot(){
         hover=null
         tooltip(null)
     }
-    function run(action,value){
-        if(action==='mute') return sound(action)
-        if(['journal','older','newer','options','toggle','return','save'].includes(action)){
-            clearHover()
-            notify()
-            if(action==='journal'){
+    function navigate(action,value){
+        clearHover()
+        notify()
+        switch(action){
+            case 'journal':
                 screen=screen==='journal'?(playing?'':'end'):'journal'
                 page=0
-            }else if(action==='older') page++
-            else if(action==='newer') page--
-            else if(action==='options'){
+                break
+            case 'older': page=Math.max(0,page+1); break
+            case 'newer': page=Math.max(0,page-1); break
+            case 'sealog': page=page===-1?0:-1; break
+            case 'deduce': page=page===-2?0:-2; break
+            case 'options':
                 previousScreen=screen
                 screen='options'
-            }else if(action==='toggle'){
+                break
+            case 'toggle':
                 settings[value]=!settings[value]
                 store.write('options',settings)
-            }else if(action==='save'){
+                break
+            case 'save':
                 if(!checkpoint()) return notify('Browser storage unavailable. Your watch is still open.')
                 playing=false
                 screen='title'
-            }else screen=previousScreen
-            ui()
-            sound(action)
-            return
+                break
+            case 'return': screen=previousScreen; break
+            case 'menu':
+            case 'board':
+                checkpoint()
+                screen=action==='board'||playing?'board':'title'
+                break
         }
-        if(action==='menu'||action==='board'){
-            clearHover()
-            notify()
-            checkpoint()
-            screen=action==="board"||playing?"board":"title"
-            ui()
-            return
-        }
+        ui()
+        sound(action)
+    }
+    function run(action,value){
+        if(action==='mute') return sound(action)
+        if(['journal','older','newer','deduce','sealog','options','toggle','return','save','menu','board'].includes(action))
+            return navigate(action,value)
         if(['chapter','start','continue','resume'].includes(action)){
-            if(action!=="resume"){
+            if(action!=='resume'){
                 const next=Number(value)||0
                 const carry=screen==='end'&&next===s.room+1
                 s=action==='continue'&&saved?saved:startChapter(next,carry?s:null)
@@ -131,6 +138,7 @@ async function boot(){
             }
             playing=true
             screen=''
+            last=performance.now()
             checkpoint()
             ui()
             sound(action)
@@ -146,30 +154,32 @@ async function boot(){
             return
         }
         const old=s.items.length
-        const wall=s.wall,focus=s.target,count=s.solved.length
-        const message=act(s,action,value)
+        const wall=s.wall,focus=s.target,count=s.solved.length,freq=s.freq
+        act(s,action,value)
         clearHover()
         if(focus!==s.target||wall!==s.wall)
             view.move(s.wall,room.targets[s.target],!!shot||settings.still,s.room)
-        if(count!==s.solved.length) room.lamp.shadow.needsUpdate=true
-        sound(action,value,count!==s.solved.length,s.solved.length===3?s.room:-1)
-        const voice=count!==s.solved.length&&voices[s.solved.at(-1)]
-        notify(voice?voice.join('  •  ')+'   [J]':message,!!voice)
+        const opened=count!==s.solved.length
+        if(opened) room.lamp.shadow.needsUpdate=true
+        const atLimit=action==='key'&&['up','down'].includes(value)&&freq===s.freq
+        if(!atLimit) sound(action,value,opened,s.solved.length===3?s.room:-1)
+        const voice=opened&&voices[s.solved.at(-1)]
+        notify(voice?voice.join('  •  ')+'   [J]':'',!!voice)
         if(s.solved.length===3){
             record(s,list)
             if(!shot&&!test) save(list)
             playing=false
             saved=s.room<2?startChapter(s.room+1,s):null
             if(!shot) store.write('watch',saved)
-            screen="end"
+            screen='end'
             notify()
         }else checkpoint()
         ui()
         if(settings.still) return
         feedback(old,s)
-        if(action==="key"&&count===s.solved.length&&message&&!message.startsWith("Carrier")) recoil()
+        if(action==='key'&&!opened) keyMotion(s,value,freq)
     }
-    enableDialDrag(document.querySelector("#focus"),run)
+    enableDialDrag(document.querySelector('#focus'),run)
     function frame(dt){
         const flash=time%11<.23||time%11>.32&&time%11<.48
         const phase=settings.still?0:time
@@ -177,12 +187,25 @@ async function boot(){
         view.step(dt,phase)
         display.draw(room.scene,view.camera,hover,settings.contrast)
     }
+    function advance(dt){
+        if(screen||!playing) return
+        const before=stageOf(s)
+        const elapsed=Math.floor(s.elapsed)
+        const stalled=Math.floor(s.stalled)
+        const old=s.items.length
+        const changed=advanceTime(s,dt)
+        if(before!==stageOf(s)){
+            checkpoint()
+            ui()
+            if(!settings.still) feedback(old,s)
+        }else if(changed||elapsed!==Math.floor(s.elapsed)||stalled!==Math.floor(s.stalled)) refreshClocks(s)
+    }
     function tick(now){
         const dt=Math.max(0,(now-last)/1000)
         last=now
         if(!screen&&!document.hidden){
             resolution.sample(dt)
-            if(advanceTime(s,dt)) drawHud(s)
+            advance(dt)
             ambience(time+dt,time)
             time+=dt
             frame(dt)
@@ -198,11 +221,11 @@ async function boot(){
     window.addEventListener('pagehide',checkpoint)
     straightKey(()=>screen?null:s,run)
     canvas.onpointermove=e=>{
-        if(s.target==="chart"&&s.flags.route){
+        if(s.target==='chart'&&s.flags.route){
             const r=canvas.getBoundingClientRect()
-            const layer=document.querySelector("#focus").style
-            layer.setProperty("--uvx",(e.clientX-r.left)/scale+"px")
-            layer.setProperty("--uvy",(e.clientY-r.top)/scale+"px")
+            const layer=document.querySelector('#focus').style
+            layer.setProperty('--uvx',(e.clientX-r.left)/scale+'px')
+            layer.setProperty('--uvy',(e.clientY-r.top)/scale+'px')
         }
         if(screen||s.target||s.note||view.busy()) return
         hover=pick(e,room.scene)
@@ -213,7 +236,7 @@ async function boot(){
         const button=e.target.closest('button')
         if(button){
             const {action,value,item}=button.dataset
-            run(item?'item':action,item||value)
+            if(item||action) run(item?'item':action,item||value)
             return
         }
         if(e.target!==canvas||view.busy()) return
@@ -235,11 +258,11 @@ async function boot(){
     if(shot){
         s=stageShot(shot,list)
         room=getRoom(s.room)
-        if(shot==="board") screen="board"
-        if(shot==="ending") screen="end"
-        if(shot==="opening") screen="title"
-        if(shot==="journal") screen="journal"
-        if(shot==="options") screen="options"
+        if(shot==='board') screen='board'
+        if(shot==='ending') screen='end'
+        if(shot==='opening') screen='title'
+        if(shot==='journal') screen='journal'
+        if(shot==='options') screen='options'
         view.move(s.wall,room.targets[s.target],true,s.room)
         if(shot==='radio') hover=room.targets.cabinet
     }
@@ -253,7 +276,7 @@ async function boot(){
             room:()=>room,
             camera:view.camera,
             skip:dt=>{
-                if(advanceTime(s,dt)) drawHud(s)
+                advance(dt)
                 view.step(1,time)
                 room.update(s,time,false)
                 room.scene.updateMatrixWorld(true)

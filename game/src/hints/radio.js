@@ -14,5 +14,6 @@ export const radioSteps=[
     ['roster','The ship’s name will not get a reply.','Look on the port wall.','Open the boat roster left of the radio.'],
     ['dispatch','There is a watermark.','Read the roster in another light.','Sweep the boat roster with UV. Boat 02 is MOTH.'],
     ['tuned','Find the distress carrier.','The last order gives a frequency.','Set the radio to 2182 kHz.'],
+    ['mayday','The operator opens with a distress call.','Use the card to spell MAYDAY. NEXT seals each letter.','Key -- / .- / -.-- / -.. / .- / -.-- with NEXT after each.'],
     ['radio','Who got away with all forty?','Send boat 02’s name. Press NEXT after each letter.','Send MOTH as -- / --- / - / .... with NEXT after each, then SEND.']
 ]

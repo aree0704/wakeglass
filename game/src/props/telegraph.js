@@ -7,7 +7,9 @@ export function morseKey(p,x,y,z){
         cylinder(o,i*14,12,0,3,9,'black')
         cylinder(o,i*14,17,0,4,3,'brass')
     }
-    box(o,4,16,0,49,3,4,'tin').rotation.z=.08
-    cylinder(o,24,20,0,8,5,'black')
+    const pivot=group(o,0,18,0)
+    box(pivot,4,0,0,49,3,4,'tin')
+    cylinder(pivot,24,4,0,8,5,'black')
     pipe(o,[[-20,6,0],[-42,3,-6],[-63,2,-30],[-55,8,-48]],1,'rubber')
+    return held=>pivot.rotation.z=held?-.048:.14
 }

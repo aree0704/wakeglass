@@ -11,11 +11,14 @@ export function viewpoint(wall,target,room=0){
         const point=target.getWorldPosition(new T.Vector3())
         point.z-=475
         point.applyAxisAngle(up,-yaw)
-        const d=target.userData.target.distance
-        position.set(point.x,point.y+15,point.z+d)
-        if(target.userData.target.id==="chart") position.x+=65
-        if(target.userData.target.id==="cabinet") position.x+=70
-        pitch=-Math.atan2(15,d)
+        const {distance,id}=target.userData.target
+        position.set(point.x,point.y+15,point.z+distance)
+        pitch=-Math.atan2(15,distance)
+        if(id==='chart') position.x+=65
+        if(id==='cabinet'){
+            position.x+=70
+            pitch=-.172
+        }
     }
     position.applyAxisAngle(up,yaw)
     position.z+=475

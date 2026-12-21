@@ -24,12 +24,13 @@ export function signalLocker(p){
     bolts(door,95,-12,13,5,37)
     const lock=padlock(door,87,-17,21)
     sign(door,52,-58,4,54,15,'M. VALE','#dac293','#433220','Hand')
-    box(o,41,-6,36,23,7,3,"aged")
+    box(o,41,-6,36,23,7,3,'aged')
     const shackle=lock.children[0]
     return open=>{
-        door.rotation.y=open?-.27:0
+        door.rotation.y=open?-.34:0
         lock.rotation.z=open?-.32:0
         lock.position.y=open?-30:-17
+        lock.userData.turn(open?'320':'000')
         shackle.position.x=open?-8:0
         shackle.position.y=open?17:11
         shackle.rotation.y=open?.8:0

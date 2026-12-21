@@ -1,44 +1,53 @@
-# Wakeglass — Send a Mayday in Morse from a sinking ferry | 3 rooms, 9 locks, a keypad, radio dial, invisible ink and hints after 90 seconds
+# Wakeglass — Send a Mayday in Morse from a sinking ferry | 3 rooms, 9 locks, 46 steps, 4 sea stages, 2 endings and hints after 90 seconds
 
 [![make.fun · best-escape-room-game-20261221-1600](https://make.fun/badge/best-escape-room-game-20261221-1600.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600?utm_source=github&utm_medium=readme&utm_campaign=best-escape-room-game-20261221-1600)
 [![rank](https://make.fun/badge/best-escape-room-game-20261221-1600/aree0704/wakeglass/rank.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-escape-room-game-20261221-1600)
 [![reward](https://make.fun/badge/best-escape-room-game-20261221-1600/aree0704/wakeglass/reward.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600?utm_source=github&utm_medium=readme&utm_campaign=best-escape-room-game-20261221-1600)
 
-A first-person escape game set on a North Sea ferry in October 1976. At 03:20 the clock stopped. Someone has taken every passenger off the ship. Who is still listening?
+At 03:20 the ferry struck a reef. Every passenger is gone, the clock has stopped and a page is missing from the radio log. Who’s still listening?
 
-## Start the game
+## Play
 
-Run `node serve.ts --port 8080` with Node 22 and open http://127.0.0.1:8080/ in desktop Chrome with WebGL 2. Everything needed to play is under `game/`. Any static server can serve that folder directly. There is no build or external resource request.
+Run `node serve.ts --port 8080` with Node 22 and open http://127.0.0.1:8080/ in desktop Chrome with WebGL 2. A static server can also serve `game/` directly. The game runs locally without a build or external resources.
 
-## Controls
+- Hover to highlight an object. Click to investigate. Turn with A and D, arrow keys or the side buttons. Facing the radio, starboard is right, port left and aft behind you.
+- Click an inventory icon to read a clue beside the mechanism. Drag the model to rotate it. Choose Combine, then another item. I cycles through the inventory. Esc steps back one layer.
+- Click a locker wheel arrow to move one digit. Use the relay keypad or keyboard digits, Backspace and Enter.
+- Drag or scroll on the radio dial, click + or − or use the up and down arrows. Tap the brass key or Space for a dot. Hold for at least 240 ms for a dash. The dot and dash buttons, period and hyphen also work. The tape previews each letter. NEXT or Enter seals it. Backspace clears the current group. Key MAYDAY, then the boat’s call sign, then click SEND.
+- J opens the operator’s journal. Browse sketches, notes and three radio transmissions. The Sea log tracks changes in this room. Deductions connects the radio clues. The journal holds up to 64 entries on 16 pages plus these two reference pages. J or Esc returns to play.
+- H becomes available after 90 seconds without progress. The journal selects a nudge, a pointer and finally an answer for each of 46 steps, with a fresh wait between requests. There are 138 hint texts. M toggles sound.
+- The upper left button pauses the game and opens the chapter board. Options offers larger text, reduced motion and high-contrast outlines. Reduced motion stops the roll, swing, lightning and animated camera moves.
+- Options → Save & Exit returns to the title. Continue restores the last checkpoint, including water level, items, journal and hints. New Game or chapter replay replaces that checkpoint. Persistence requires browser storage.
 
-- Click a prop to investigate. Hover to see its name and outline. Turn with A and D, the arrow keys or the side buttons. Facing the radio, starboard is right, port left and aft behind you.
-- Click an inventory icon to read the item beside the current puzzle. Drag the model to rotate it. Choose Combine and then another item to fit them together. I cycles through items. Esc backs out one layer.
-- Click the wheels on the locker. On the relay, use the keypad or keyboard digits, Backspace and Enter.
-- Drag the radio dial, scroll over it, click + or − or use the up and down arrows. For Morse, use the dot and dash buttons, keyboard period and hyphen, or tap and hold Space. A hold of 240 ms or more counts as a dash. NEXT or Enter seals a letter. Backspace clears the transmission. Click SEND to transmit.
-- J opens the operator’s journal. Newest clues appear first. Browse the sketches and handwritten entries for readings, recovered objects and three text-only radio transmissions. Press J or Esc to return.
-- H unlocks after 90 seconds without a discovery. The journal identifies the next unfinished step. Wait another 90 seconds for a more specific pointer and again for the answer. M toggles sound.
-- Open Options from the title or chapter board for larger text, reduced motion and high-contrast cyan outlines. Reduced motion stops the roll and lamp swing, skips the dolly and turns off lightning flashes.
-- The upper left button opens the chapter board and pauses play. Resume returns to the current puzzle. Options → Save & Exit returns to the title. Continue restores the latest checkpoint in this browser. New Game or chapter replay replaces that checkpoint.
+## The sea in the room
+
+Each room starts dry. Every four minutes of play and every rejected code raises the water one stage. The ferry lists to starboard. The water stops rising at knee height and you can still finish.
+
+| Stage | Radio room | Chart room | Cargo hold |
+| --- | --- | --- | --- |
+| Dry | Find the watch keeper | Locate the harbour chart | Listen for a bark |
+| Ankle | A torn page floats out from under the locker into inventory | Salt washes off a correction plate | Oil beads on a crate |
+| Shin | The swinging lamp exposes a tide mark by the porthole | The depth at Bell appears | Wet tracks point to a letter |
+| Knee | The lower relay shorts. Switch to the upper circuit | A port-side lead appears at the hoist | A red mark shows the primer target |
+
+If you open the locker while the room is dry, use **Open scupper** on the water gauge to float out the page immediately. In the hold, priming the pump drains the floor. The journal retains every water clue even if the sea comes back.
 
 ## Night crossing
 
-**Radio Room** — The clock locker, the relay keypad and the distress transmitter form a chain. The frequency dial and the Morse key operate a single transmitter lock. Even a correctly tuned set needs the story behind the missing boat.
+**Radio Room** — A ship-time padlock leads to a relay keypad and one distress transmitter lock. The last order tells you whose call sign belongs after MAYDAY.
 
-**Chart Room** — Carry the blacklight through to the chart. The course recorder, depth interlock and signal hoist guide the returning boat around the reef. The UV light follows the pointer over the chart.
+**Chart Room** — Carry the blacklight through to the harbour map. The UV beam follows the pointer. The course recorder, depth interlock and signal hoist guide the returning boat around the reef.
 
-**Cargo Hold** — The signal hoist releases a brass key. Find the right crate, prime the bilge pump, then balance the raft before releasing the davit brake.
+**Cargo Hold** — Take the brass key to the crates. Rescue Buoy, prime the bilge pump and balance the raft before releasing the davit brake. An optional letter changes the ending.
 
-Finish a room to open the next. Three stars require no hints and at most ten minutes. Finish with at most one hint for two stars, or finish with more hints for one. The chapter board keeps your best time, best star rating and latest hint count locally. Checkpoints save puzzle progress, inventory, the journal and hint history after actions and on leaving the page. Browser storage needs to be available for persistence.
-
-The last launch has two endings. Listen for a weak transmission after draining the hold. An optional clue can change who gets home.
+Finishing a room unlocks the next one. Three stars require no hints and at most ten minutes. Otherwise, finishing with zero or one hint earns two stars and more hints earn one. The board records the best time, best stars and latest hint count in this browser.
 
 <details>
-<summary>Solution route — 45 puzzle steps across three rooms, plus one optional letter</summary>
+<summary>Solution route — 46 steps across three rooms, plus one optional letter</summary>
 
-These count meaningful finds, clue readings, combinations and mechanism settings on the scripted route. Walking through the interface, individual digits and individual Morse marks are excluded. Familiar players can skip some readings.
+The count covers finds, clue readings, combinations and mechanism settings on the guided route. It excludes navigation, individual digits, individual Morse marks and conditional responses to flooding. Some readings can be skipped on replay.
 
-### Radio Room · 16 steps
+### Radio Room · 17 steps
 
 1. Read the stopped clock at 03:20.
 2. Pick up the radio logbook.
@@ -47,15 +56,16 @@ These count meaningful finds, clue readings, combinations and mechanism settings
 5. Sign out M. Vale’s watch tag. It matches the log, locker and 03.20 shift.
 6. Inspect the starboard barometer. The pressure reading is a decoy.
 7. Insert the tag and tap out the retaining pin.
-8. Use 320 on the three ship-time wheels to recover the torch and torn page.
-9. Combine the torn page with the log to seat the relay fuse.
+8. Set 320 and pull the shackle to recover the torch.
+9. Combine the floating page with the log to seat the relay fuse.
 10. Read the starboard tide table for the impact time.
 11. Enter east then west, 4726, on the relay keypad.
 12. Fit the dry cell to the torch.
 13. Find the boat roster to port.
 14. Sweep it with UV. The forty survivors took boat 02, MOTH.
 15. Tune to 2182 kHz.
-16. Key M O T H as `-- / --- / - / ....`, sealing each letter, then send.
+16. Key MAYDAY as `-- / .- / -.-- / -.. / .- / -.--`. Seal each letter with NEXT.
+17. Key MOTH as `-- / --- / - / ....`, sealing each letter, then send.
 
 ### Chart Room · 15 steps
 
@@ -92,21 +102,22 @@ These count meaningful finds, clue readings, combinations and mechanism settings
 13. Check the crew scales to port for the operator’s weight.
 14. Balance 68 + 11 + 24 kg with 64, 32, 4, 2 and 1 kg. Release the raft.
 
-**Optional branch** — Read Kit’s letter on the port crate before launch for All Aboard. Leaving without the letter gives One Light. The rescue boat returns for Kit, so the launch weight stays the same.
+Read Kit’s letter on the port crate before launch for All Aboard. Leaving without the letter gives One Light. The rescue boat returns for Kit, so the launch weight stays the same.
 
 </details>
 
 ## Rendering and sound
 
-A Three.js scene surrounds the standing point in each chapter. The ferry uses procedural steel, timber, linoleum, paper and storm canvases, a PMREM room environment, shadow-casting warm lamps, cool fill and a red emergency light. The small custom postprocessing shaders sample depth for contact shading, draw a hover silhouette from a separate mask and apply glow, edge smoothing, grain and a vignette. Live rendering can reduce the 3D drawing resolution on slow devices while leaving the interface sharp. Web Audio oscillators and noise create the rain, hull creaks, key tones, thunder and latch sounds.
+Three.js surrounds the standing point with procedural steel, timber, linoleum, paper and storm canvases. The room environment, shadow-casting lamps, cool porthole fill and red emergency light illuminate the ferry. The water shader intersects camera rays with the sloping surface, compares the result with scene depth and adds moving ripples, refraction, foam and reflected light. The renderer also draws contact shading, hover outlines, glow, edge smoothing, grain and a vignette. It can lower the 3D resolution on slow devices while keeping the controls sharp. Web Audio oscillators and noise generate rain, hull creaks, key tones, thunder and mechanical clicks.
 
 ## Reproduction
 
-- `node tools/shoot.mjs` starts a local server and headless Chromium, visits the four queries from `shots.json` and writes 1280×720 browser JPEGs. Set the browser executable path in the script for another installation. Stop any other server on 8080 first. Chromium uses a temporary profile and DevTools port 9266.
-- The captures use the game action handlers with a fixed seed, simulation time and camera position. The board shows simulated runs using fixed elapsed times and one timed hint. Chapter thumbnails are rendered in-game. Capture mode does not write scores to the player's save.
-- `node tools/journal-test.mjs` verifies the 45 recorded route steps, 135 hint levels and three transmissions.
-- `node tools/shoot.mjs test` runs the browser controls in `tools/playtest.mjs` at 1280×720, 1600×900 and 1920×1080. It exercises both endings at 1280 and enlarged reading text at 1600. The test clock advances without waiting between interactions. `node tools/shoot.mjs live` exercises the normal animation loop and reloads a saved watch.
-- `MAKEFUN_OUTPUT_DIR=out node main.ts` writes the game, four captures and dossier. `bash tools/repeat.sh` compares checksums for two consecutive local outputs.
+- `node tools/shoot.mjs` launches a temporary headless Chromium profile, starts the local server and writes four 1280×720 JPEGs from `shots.json`. Stop other servers on ports 8080 and 9266 first. Adjust the Chromium executable path in the script for another installation.
+- The four queries replay real game actions with a fixed seed, simulation time and camera. In order they show shin-deep water, the relay with its watch log, the final dash of MAYDAY with the deduction page and the blacklight chart. The last two filenames are retained from the previous revision. Shot mode leaves saved progress intact.
+- `node tools/journal-test.mjs` checks the route, all hint tiers, transmissions, journal capacity, water thresholds, wrong settings and the immediate scupper route.
+- `node tools/shoot.mjs test` runs the browser controls in `tools/playtest.mjs` at 1280×720, 1600×900 and 1920×1080. It exercises both endings at 1280 and enlarged text at 1600. The test clock can advance without waiting between interactions.
+- `node tools/shoot.mjs live` checks the live animation loop, pause, reload and controls.
+- `MAKEFUN_OUTPUT_DIR=out node main.ts` writes the game, captures and dossier. `bash tools/repeat.sh` compares checksums for two consecutive local outputs.
 
 ## Credits and licenses
 

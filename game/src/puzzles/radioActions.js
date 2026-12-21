@@ -10,7 +10,9 @@ export function radioAction(s,key){
         const digits=[...s.code]
         digits[index]=(Number(digits[index])+delta)%10
         s.code=digits.join('')
-    }else if(s.target==='cabinet'){
+        return 'The wheel clicks into place. Pull the shackle to test the time.'
+    }
+    if(s.target==='cabinet'){
         if(key==='enter'){
             const msg=tryRelay(s)
             s.code=''
@@ -18,7 +20,9 @@ export function radioAction(s,key){
         }
         if(key==='clear') s.code=''
         else if(s.code.length<4) s.code+=key
-    }else if(s.target==='radio'){
+        return s.code.length===4?'Four digits lit. Check the watch log, then press ↵.':'Two tide readings. Which comes first?'
+    }
+    if(s.target==='radio'){
         if(key==='up'||key==='down') return turnDial(s,key==='up'?1:-1)
         return keySignal(s,key)
     }

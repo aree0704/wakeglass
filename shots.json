@@ -1,6 +1,6 @@
 [
   {"name":"1-wakeglass-radio-room.jpg","query":"?shot=radio&seed=1976"},
   {"name":"2-keypad.jpg","query":"?shot=keypad&seed=1976"},
-  {"name":"3-blacklight.jpg","query":"?shot=chart&seed=1976"},
-  {"name":"4-crossing.jpg","query":"?shot=board&seed=1976"}
+  {"name":"3-blacklight.jpg","query":"?shot=morse&seed=1976"},
+  {"name":"4-crossing.jpg","query":"?shot=chart&seed=1976"}
 ]

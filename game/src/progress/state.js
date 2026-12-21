@@ -1,6 +1,8 @@
 export function startChapter(room=0,previous=null){
     return {
         journal:previous?.journal.slice()||[],
+        seas:previous?.seas?.slice()||[0,0,0],
+        response:'',
         hintsByStep:{},
         rings:0,
         levels:[1,1,1],
@@ -16,7 +18,7 @@ export function startChapter(room=0,previous=null){
         note:'',
         code:'',
         message:'',
-        letter:"",
+        letter:'',
         pair:false,
         elapsed:0,
         stalled:0,

@@ -1,6 +1,6 @@
-import {fitSides} from "./sideWalls.js"
-import {cargoHold} from "./cargo.js"
-import {chartRoom} from "./chart.js"
+import {fitSides} from './sideWalls.js'
+import {cargoHold} from './cargo.js'
+import {chartRoom} from './chart.js'
 import * as T from '../../vendor/three.module.min.js'
 import {ferryHull} from './hull.js'
 import {radioRoom} from './radio.js'
@@ -8,7 +8,7 @@ import {pendant} from '../props/lamp.js'
 import {porthole} from '../props/porthole.js'
 import {hangLights} from '../lighting/fixtures.js'
 import {handwheel} from '../props/conduits.js'
-import {sign} from '../engine/shapes.js'
+import {risingWater} from '../props/flood.js'
 export function buildRoom(index,env){
     const scene=new T.Scene()
     const walls=ferryHull(scene)
@@ -28,6 +28,7 @@ export function buildRoom(index,env){
     if(index===1) lamp.color.set(0xabc6ff)
     if(index===2) lamp.color.set(0xff8938)
     const animate=[radioRoom,chartRoom,cargoHold][index](walls)
+    const flood=risingWater(scene,walls[0],index)
     const targets={}
     scene.traverse(o=>{
         if(o.userData.target) targets[o.userData.target.id]??=o
@@ -35,6 +36,7 @@ export function buildRoom(index,env){
     function update(s,t,flash){
         animate(s,t)
         swing.rotation.z=Math.sin(t*1.5)*.105
+        flood(s,t,swing)
         for(const sky of skies) sky(flash)
         storm.intensity=flash?85000:22000
     }

@@ -1,0 +1,192 @@
+.work.radio{
+    width:550px;
+    padding:19px 22px 18px;
+    background:
+        radial-gradient(circle at 14px 14px,#332f26 3px,#a59778 5px,transparent 6px) 0 0/calc(100% - 28px) calc(100% - 28px),
+        linear-gradient(120deg,#465352,#142528 65%,#35413d);
+}
+.radio small{font:20px Type;margin:1px 0 8px;color:#ffe1a1}
+.pilot{
+    display:inline-block;
+    width:17px;
+    height:17px;
+    border:2px solid #736a4a;
+    border-radius:50%;
+    margin-left:13px;
+    background:#151d18;
+}
+.lit{background:#b7ffe6;box-shadow:0 0 14px #29ffba}
+.radio .tune{
+    position:relative;
+    height:184px;
+    background:linear-gradient(150deg,#172020,#0e1515);
+    box-shadow:inset 0 4px 10px black;
+    border:3px inset #b09d75;
+    border-radius:11px;
+    margin:0;
+}
+.band{
+    position:absolute;
+    top:8px;
+    left:50%;
+    translate:-50%;
+    width:328px;
+    height:148px;
+    background:radial-gradient(ellipse at 50% 100%,#ffffd5,#ffd97c 62%,#a16325 90%);
+    clip-path:polygon(0 0,100% 0,100% 47%,75% 72%,25% 72%,0 47%);
+    fill:#452713;
+    font:bold 16px Mono;
+}
+.needle{transform-origin:164px 161px}
+.radio .knob{
+    position:absolute;
+    left:50%;
+    translate:-50%;
+    bottom:5px;
+    height:93px;
+    width:93px;
+    background:radial-gradient(circle,#43443b 10%,#191c1a 54%,#6d614d 56%,transparent 59%),
+        repeating-conic-gradient(#312d26 0deg 4deg,#91816a 4deg 8deg);
+}
+.radio .tune strong{
+    position:absolute;
+    color:#ffb652;
+    text-shadow:0 0 9px #ff7d14;
+    font:36px Mono;
+    bottom:12px;
+    right:22px;
+}
+.radio .tune strong span{font-size:20px}
+.radio .tune button{
+    position:absolute;
+    left:15px;
+    top:44px;
+    padding:3px 15px;
+}
+.radio .tune button:last-of-type{left:auto;right:15px}
+.radio .signal{
+    height:99px;
+    margin:11px 0 0;
+    display:flex;
+    justify-content:center;
+    background:
+        radial-gradient(circle at 7px 7px,#5c4b36 3px,transparent 4px) 0 0/16px calc(100% - 14px),
+        linear-gradient(90deg,#bc9d69,#ffedbd 12%,#f7e5b6 88%,#bc9d69);
+    box-shadow:0 4px 9px #000b;
+    border-inline:7px ridge #776242;
+    color:#3e2c1a;
+    letter-spacing:0;
+    font:bold 48px Type;
+}
+.punch{
+    width:71px;
+    height:67px;
+    text-align:center;
+    margin:16px 0;
+    border-right:1px dashed #78461961;
+    padding-top:4px;
+    white-space:pre;
+}
+.punch:last-child{border:none}
+.punch div{display:flex;gap:3px;justify-content:center}
+.punch i{background:currentColor;width:7px;height:7px;border-radius:5px}
+.punch .dash{width:15px;border-radius:2px}
+.printing{color:#a82d1a}
+.radio .signal.keyed{box-shadow:0 0 16px #ffb85291}
+.keybed{display:flex;gap:12px;margin:11px 0;align-items:center}
+.keyGuide{text-align:left;font:16px/1.45 Mono;color:#ffe3a6}
+.radio .lever{
+    touch-action:none;
+    width:275px;
+    height:81px;
+    position:relative;
+    border:3px ridge #67533d;
+    background:linear-gradient(10deg,#39281e,#694730 58%,#291e18);
+    box-shadow:inset 0 4px 8px #000d;
+    margin:0;
+}
+.lever span,.lever span:before,.lever span:after{position:absolute;display:block;content:''}
+.foot{
+    bottom:5px;
+    left:16px;
+    width:235px;
+    height:16px;
+    background:linear-gradient(#969085,#322f2a 53%,#0a0909 58%);
+    border-radius:6px;
+    box-shadow:0 4px 4px black;
+}
+.foot:before,.pivot,.arm{
+    background:linear-gradient(#ffe3a2,#a57228 40%,#6b4714 75%,#efac43);
+    border:1px solid #291608;
+}
+.foot:before{bottom:14px;right:31px;width:33px;height:9px}
+.pivot{left:49px;bottom:20px;width:45px;height:45px;border-radius:20px 20px 0 0}
+.arm{
+    left:24px;
+    bottom:38px;
+    width:202px;
+    height:13px;
+    transform-origin:48px center;
+    transform:rotate(-5deg);
+    transition:transform .08s;
+    box-shadow:0 6px 5px #0009;
+}
+.arm:before{
+    top:-8px;
+    left:33px;
+    width:24px;
+    height:24px;
+    background:radial-gradient(#b38547 24%,#70400d 29%,#ffdb78 60%,#402710);
+    border:2px solid #805320;
+    border-radius:50%;
+}
+.arm:after{
+    right:-10px;
+    bottom:10px;
+    height:23px;
+    width:61px;
+    border-radius:35% 35% 8px 8px;
+    background:linear-gradient(120deg,#131517,#736e59 27%,#29251f 60%,#070807);
+    border:2px outset #322f2a;
+    box-shadow:0 5px 3px #0009;
+}
+.lever.pressed .arm,.lever:active .arm{transform:rotate(3deg)}
+.lever.pressed,.lever:active{box-shadow:inset 0 0 25px #ffa83e7a;translate:none}
+.controls{display:flex;gap:8px}
+.radio .controls button{flex:auto;margin:0;padding:9px 7px;font-size:18px}
+.radio .controls button:nth-child(-n+3){
+    background:linear-gradient(#ffe9ae,#c9ad77);
+    color:#231810;
+    box-shadow:0 4px 0 #73654d;
+}
+.radio button:hover{filter:brightness(1.2)}
+.deduction{
+    width:453px;
+    position:absolute;
+    right:95px;
+    top:344px;
+    padding:22px 29px;
+    transform:translateY(-50%) rotate(1.7deg);
+}
+.deduction small{color:#764833;letter-spacing:1.7px;margin-bottom:10px}
+.deduction h2{margin-bottom:7px}
+.deduction section{display:flex;align-items:center;gap:13px;margin:9px 0}
+.deduction strong{color:#82361c;font:bold 24px Hand}
+.deduction section p{margin:0;font:bold 25px/1.08 Hand}
+.deduction .sketch{width:54px;height:54px}
+.copyCode{display:flex;text-align:center;justify-content:center;font:bold 20px Mono;color:#1a4549}
+.copyCode span{width:63px;line-height:1.05;margin:6px 0}
+.copyCode:first-of-type{border-top:2px solid #9a6446;margin-top:14px;padding-top:5px}
+.fault small{color:#ff8e74}
+.large .radio{padding:14px 22px}
+.large .radio .controls button{font-size:19px}
+.large .radio .keyGuide{font-size:18px}
+.large .radio .lever{width:267px}
+.large .deduction{width:470px;right:78px}
+.large .deduction section p{font-size:27px}
+#focus .work.cabinet{padding:26px 30px}
+#inspect .watch{padding:20px 26px}
+#inspect .watch h2{margin-bottom:13px}
+#inspect .watch p{margin:10px 0}
+#inspect .watch .object{height:113px}
+#inspect .watch .object canvas{max-height:110px}

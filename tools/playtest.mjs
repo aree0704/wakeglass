@@ -7,13 +7,17 @@ export function navigateFerry(rescue=true){
     }
     function layout(){
         const bounds=main.getBoundingClientRect()
-        for(const el of main.querySelectorAll('button,.work,.notepane,h1,article,.board,.journal')){
+        for(const el of main.querySelectorAll('button,.work,.notepane,h1,article,.board,.journal,.deduction,.totals,.reply,.lockline,.chain')){
             const b=el.getBoundingClientRect()
             assert(b.left>=bounds.left-1&&b.top>=bounds.top-1&&
                 b.right<=bounds.right+1&&b.bottom<=bounds.bottom+1,
                 'Outside viewport '+el.className+' '+el.textContent.slice(0,35))
             if(el.classList.contains('notepane'))
-                assert(el.scrollHeight<=el.clientHeight+3,'Inspector overflow')
+                assert(el.scrollHeight<=el.clientHeight+3,'Inspector overflow '+el.className)
+            if(el.matches('.work,.notepane,.deduction')){
+                const y=main.querySelector('.belt').getBoundingClientRect().top
+                assert(b.bottom<=y+2,'Belt overlap '+el.className+' '+(b.bottom-y))
+            }
         }
     }
     function click(selector){
@@ -64,11 +68,19 @@ export function navigateFerry(rescue=true){
         assert(state().solved.includes(id),'Failed to open '+id)
         checks.push(id)
     }
+    function atSea(n){
+        const s=state()
+        assert(s.seas[s.room]===n,'Wrong water level '+n)
+        assert(s.journal.filter(id=>id.startsWith('sea'+s.room+'-')).length===n,'Missing water entry')
+        const {x,y}=room().scene.userData.sea
+        if(!s.flags.tag) assert(n?x>0&&y>0:x<0,'Water plane')
+    }
     layout()
     action('start')
+    atSea(0)
     skip(88)
     const hint=document.querySelector('[data-action="hint"]')
-    assert(hint.disabled,'Hint too early')
+    assert(hint.disabled&&hint.textContent.includes('0:01'),'Hint too early')
     skip(1)
     action('hint')
     assert(state().hints===1,'Hint did not count')
@@ -77,6 +89,8 @@ export function navigateFerry(rescue=true){
         action('hint')
         assert(document.querySelector('#toast').innerText.includes(level),'Missing '+level)
     }
+    atSea(1)
+    assert(state().items.includes('scrap'),'Page never surfaced')
     look('clock')
     action('back')
     look('log')
@@ -102,9 +116,16 @@ export function navigateFerry(rescue=true){
     look('locker')
     key('open')
     assert(!state().solved.length,'Invalid code opened locker')
+    atSea(2)
     for(const n of [0,0,0,1,1]) key('+'+n)
     key('open')
     solved('locker')
+    action('journal')
+    action('sealog')
+    assert(document.querySelector('.journal').innerText.includes('WHAT THE SEA CHANGED 2/3'),'Sea log')
+    action('deduce')
+    assert(document.querySelector('.journal').innerText.includes('Locker 320'),'Deductions')
+    action('journal')
     inspect('torch')
     combine('log','scrap')
     turn('right')
@@ -113,6 +134,15 @@ export function navigateFerry(rescue=true){
     turn('left')
     look('cabinet')
     item('watch')
+    if(rescue){
+        key('9')
+        key('enter')
+        atSea(3)
+        skip(90)
+        action('hint')
+        assert(document.querySelector('#toast').innerText.includes('shorted'),'Stalled on short')
+        action('sea')
+    }
     for(const n of '4726') key(n)
     key('enter')
     solved('cabinet')
@@ -126,6 +156,7 @@ export function navigateFerry(rescue=true){
     action('save')
     action('continue')
     assert(state().flags.cell&&state().solved.length===2,'Lost progress')
+    atSea(rescue?3:2)
     combine('torch','cell')
     turn('left')
     look('roster')
@@ -134,9 +165,28 @@ export function navigateFerry(rescue=true){
     inspect('dispatch')
     turn('right')
     look('radio')
+    assert(document.querySelector('.deduction')?.innerText.includes('MOTH'),'Missing journal alongside radio')
     item('card')
     key('send')
+    if(!rescue) action('sea')
+    atSea(3)
     for(let i=0;i<11;i++) key('up')
+    assert(state().freq===2182,'Wrong detent')
+    action('back')
+    window.dispatchEvent(new KeyboardEvent('keydown',{key:' ',code:'Space'}))
+    assert(document.querySelector('.pressed')&&state().held,'Key did not travel')
+    window.dispatchEvent(new KeyboardEvent('keyup',{key:' ',code:'Space'}))
+    assert(state().letter==='.'&&!state().held,'Key did not release')
+    key('clear')
+    for(const letter of ['--','.-','-.--','-..','.-','-.--']){
+        for(const signal of letter) key(signal)
+        if(state().message==='MAYDA'){
+            const tape=document.querySelector('.signal').textContent
+            assert(tape.trim()==='MAYDAY','Tape mismatch '+tape)
+        }
+        key('next')
+    }
+    assert(state().flags.mayday,'Missing distress preamble')
     for(const letter of ['--','---','-','....']){
         for(const signal of letter) key(signal)
         key('next')
@@ -144,11 +194,14 @@ export function navigateFerry(rescue=true){
     key('send')
     solved('radio')
     action('chapter')
+    atSea(0)
     look('sheet')
     action('back')
     look('chart')
     action('uv')
     action('back')
+    skip(240)
+    atSea(1)
     turn('right')
     look('bridge')
     action('back')
@@ -165,6 +218,8 @@ export function navigateFerry(rescue=true){
     solved('course')
     combine('sheet','lens')
     look('depth')
+    key('set')
+    atSea(2)
     for(const lever of [0,0,2]) key(lever)
     key('set')
     solved('depth')
@@ -183,11 +238,14 @@ export function navigateFerry(rescue=true){
     look('dictionary')
     action('back')
     turn('left',2)
+    skip(240)
+    atSea(3)
     look('hoist')
     for(const flag of 'RGB') key(flag)
     key('set')
     solved('hoist')
     action('chapter')
+    atSea(0)
     inspect('brass')
     turn('right')
     look('salvage')
@@ -205,6 +263,8 @@ export function navigateFerry(rescue=true){
     action('back')
     turn('left')
     look('kennel')
+    key('SUN')
+    atSea(1)
     key('FOG')
     solved('kennel')
     inspect('dog')
@@ -214,9 +274,14 @@ export function navigateFerry(rescue=true){
     station('pack')
     action('back')
     turn('left')
+    skip(240)
+    atSea(2)
     look('pump')
+    key('prime')
+    atSea(3)
     for(const tap of ['fill5','to3','drain3','to3','fill5','to3','prime']) key(tap)
     solved('pump')
+    assert(room().scene.userData.sea.x<0,'Pump did not drain')
     inspect('tag')
     turn('left')
     look('weights')
@@ -238,5 +303,5 @@ export function navigateFerry(rescue=true){
     action('journal')
     assert(document.querySelector('article h2').textContent===ending,'Ending lost on close')
     assert(list.length===3,'No scores')
-    return {checks,list,ending}
+    return {checks,list,ending,seas:state().seas}
 }

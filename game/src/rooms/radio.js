@@ -1,7 +1,7 @@
-import {headset} from "../props/headset.js"
+import {headset} from '../props/headset.js'
 import {crewRoster} from '../props/crewRoster.js'
-import {curledLead} from "../props/cable.js"
-import {papers} from "../props/pencils.js"
+import {curledLead} from '../props/cable.js'
+import {papers} from '../props/pencils.js'
 import {signalLocker} from '../props/locker.js'
 import {relayCabinet} from '../props/safe.js'
 import {stoppedClock} from '../props/clock.js'
@@ -12,7 +12,7 @@ import {deskLamp,beacon} from '../props/lamp.js'
 import {notebook} from '../props/notebook.js'
 import {mug} from '../props/coffee.js'
 import {pinboard} from '../props/pinboard.js'
-import {sign,box} from '../engine/shapes.js'
+import {sign} from '../engine/shapes.js'
 export function radioRoom([front,right,back,left]){
     const locker=signalLocker(front)
     const relay=relayCabinet(front)
@@ -22,7 +22,7 @@ export function radioRoom([front,right,back,left]){
     headset(front,156,164,64)
     curledLead(front)
     const tune=receiver(front)
-    morseKey(front,42,95,109)
+    const press=morseKey(front,42,95,109)
     deskLamp(front,-154,95,67)
     const log=notebook(front,-74,99,104,'log','Logbook','red')
     const card=notebook(front,155,100,109,'card','Morse','blue')
@@ -36,6 +36,7 @@ export function radioRoom([front,right,back,left]){
         locker(s.solved.includes('locker'))
         relay(s.solved.includes('cabinet'))
         tune(s.freq)
+        press(s.held)
         log.visible=!s.flags.log
         card.visible=!s.flags.card
         mugProp.position.x=-134+Math.sin(t)*1.5

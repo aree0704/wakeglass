@@ -1,7 +1,7 @@
 .crates,.tanks{
     display:flex;
     justify-content:space-evenly;
-    margin:14px auto;
+    margin:12px auto;
 }
 .crates button{
     height:98px;
@@ -9,10 +9,11 @@
     background:linear-gradient(45deg,#633b27,#a56939);
     border:5px double #d8b678;
 }
+.work.pump,.work.raft{padding:19px 28px}
 .glass{
     position:relative;
     width:114px;
-    height:172px;
+    height:155px;
     margin:8px;
     background:#071b1e;
     border:4px ridge #cdad82;
@@ -37,7 +38,7 @@
 .raft .display{letter-spacing:3px}
 .masses button{
     font-size:18px;
-    height:67px;
+    height:62px;
     width:100px;
 }
 .masses button.selected{

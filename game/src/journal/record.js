@@ -15,4 +15,4 @@ function remember(s,id){
     s.journal.push(id)
     s.stalled=0
 }
-const milestones=['badge','pin','tuned','route','aligned','released','halyard','steam','sling','packed']
+const milestones=['badge','pin','tuned','mayday','route','aligned','released','halyard','steam','sling','packed']

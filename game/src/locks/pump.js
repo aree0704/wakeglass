@@ -23,7 +23,9 @@ export function measurePrimer(s,key){
         case 'prime':
             if(a!==4) return 'The pump needs exactly 4 L in the large cylinder.'
             solve(s,'pump','tag')
+            if(s.seas) s.seas[s.room]=0
             return 'The hold drains. A raft plate glints in the grate.'
     }
     s.water=[a,b]
+    return 'Primer level • '+a+' L in the large cylinder, '+b+' L in the small one.'
 }
