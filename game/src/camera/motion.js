@@ -4,9 +4,9 @@ export function helm(){
     const camera=new T.PerspectiveCamera(47,16/9,2,1600)
     let last=viewpoint(0),next=last,time=1
     let yaw=last.yaw,pitch=last.pitch
-    function move(wall,target,instant){
+    function move(wall,target,instant,room){
         last={position:camera.position.clone(),yaw,pitch}
-        next=viewpoint(wall,target)
+        next=viewpoint(wall,target,room)
         time=instant?1:0
     }
     function step(dt,t){

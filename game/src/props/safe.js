@@ -1,6 +1,7 @@
 import {group,box,sign,disc,ring,hot} from '../engine/shapes.js'
 import {keypad} from './keypad.js'
 import {glow} from '../materials/palette.js'
+import {enamel} from '../materials/enameledPlate.js'
 export function relayCabinet(p){
     const o=hot(group(p,285,119,40),'cabinet','Relay cabinet',252)
     box(o,0,0,0,151,185,80,'red',5)
@@ -11,7 +12,7 @@ export function relayCabinet(p){
         box(door,0,48*s,4,10,34,9,'tin',2)
         box(o,54*s,-105,0,22,30,62,'iron')
     }
-    sign(door,-69,62,4.3,109,23,'RELAY  /  02','#251e18','#ffeab8')
+    enamel(door,-69,62,4.3,94,20,'RELAY / 02')
     keypad(door,-88,-5,9)
     ring(door,-34,-4,16,16,3,'tin')
     disc(door,-34,-4,10,6,14,'brass')

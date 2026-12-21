@@ -5,6 +5,8 @@ export function discover(s,id){
     s.stalled=0
 }
 const milestones={
+    bridge:'bridge',
+    letter:'stowaway',
     clock:'time',
     tides:'readTide',
     roster:'crew',

@@ -1,6 +1,7 @@
 import {solve} from '../progress/state.js'
 export function measurePrimer(s,key){
     if(!s.flags.handle) return 'Missing pump lever. Something is scratching in the crates.'
+    if(!s.flags.packed) return 'Leaking lever. Use gauze from starboard first aid.'
     let [a,b]=s.water
     switch(key){
         case 'fill5': a=5; break

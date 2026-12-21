@@ -1,5 +1,8 @@
-export function startChapter(room=0){
+export function startChapter(room=0,previous=null){
     return {
+        journal:previous?.journal.slice()||[],
+        hintsByStep:{},
+        rings:0,
         levels:[1,1,1],
         water:[0,0],
         mass:[],

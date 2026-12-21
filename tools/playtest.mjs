@@ -1,4 +1,4 @@
-export function navigateFerry(){
+export function navigateFerry(rescue=true){
     const {state,room,camera,skip,list}=window.testDeck
     const main=document.querySelector('main')
     const checks=[]
@@ -7,7 +7,7 @@ export function navigateFerry(){
     }
     function layout(){
         const bounds=main.getBoundingClientRect()
-        for(const el of main.querySelectorAll('button,.work,.notepane,h1,article,.board')){
+        for(const el of main.querySelectorAll('button,.work,.notepane,h1,article,.board,.journal')){
             const b=el.getBoundingClientRect()
             assert(b.left>=bounds.left-1&&b.top>=bounds.top-1&&
                 b.right<=bounds.right+1&&b.bottom<=bounds.bottom+1,
@@ -17,7 +17,7 @@ export function navigateFerry(){
         }
     }
     function click(selector){
-        const el=document.querySelector(selector)
+        const el=document.querySelector('#menu '+selector)||document.querySelector(selector)
         assert(el&&!el.disabled,'Missing control '+selector)
         const b=el.getBoundingClientRect()
         const hit=document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)
@@ -27,6 +27,7 @@ export function navigateFerry(){
         layout()
     }
     const action=id=>click('[data-action="'+id+'"]')
+    const station=id=>click('[data-action="station"][data-value="'+id+'"]')
     const key=id=>click('[data-action="key"][data-value="'+id+'"]')
     const item=id=>click('[data-item="'+id+'"]')
     function inspect(id){
@@ -71,12 +72,33 @@ export function navigateFerry(){
     skip(1)
     action('hint')
     assert(state().hints===1,'Hint did not count')
+    for(const level of ['Pointer','Answer']){
+        skip(90)
+        action('hint')
+        assert(document.querySelector('#toast').innerText.includes(level),'Missing '+level)
+    }
     look('clock')
     action('back')
     look('log')
     action('back')
     look('card')
     action('back')
+    turn('right',2)
+    look('duty')
+    station('rook')
+    assert(!state().flags.badge,'Wrong watch accepted')
+    station('vale')
+    action('back')
+    turn('left')
+    look('pressure')
+    station('tap')
+    action('back')
+    turn('left')
+    window.dispatchEvent(new KeyboardEvent('keydown',{key:'j'}))
+    assert(document.querySelector('.journal')?.innerText.includes('Vale'),'No journal')
+    action('older')
+    action('newer')
+    action('journal')
     look('locker')
     key('open')
     assert(!state().solved.length,'Invalid code opened locker')
@@ -95,6 +117,15 @@ export function navigateFerry(){
     key('enter')
     solved('cabinet')
     action('back')
+    action('menu')
+    action('options')
+    for(const option of ['large','still','contrast']){
+        click('[data-action="toggle"][data-value="'+option+'"]')
+        if(option==='large'&&innerWidth!==1600) click('[data-value="large"]')
+    }
+    action('save')
+    action('continue')
+    assert(state().flags.cell&&state().solved.length===2,'Lost progress')
     combine('torch','cell')
     turn('left')
     look('roster')
@@ -118,6 +149,16 @@ export function navigateFerry(){
     look('chart')
     action('uv')
     action('back')
+    turn('right')
+    look('bridge')
+    action('back')
+    turn('left',2)
+    look('compassRose')
+    station('west')
+    assert(!state().flags.aligned,'Retired course active')
+    station('east')
+    action('back')
+    turn('right')
     look('course')
     for(const mark of 'NES') key(mark)
     key('set')
@@ -128,6 +169,16 @@ export function navigateFerry(){
     key('set')
     solved('depth')
     inspect('flags')
+    turn('right')
+    look('bell')
+    for(const tap of ['ring','ring','ring','pull']) station(tap)
+    action('back')
+    turn('left',2)
+    look('flare')
+    station('gun')
+    station('rig')
+    action('back')
+    turn('right')
     turn('right',2)
     look('dictionary')
     action('back')
@@ -138,15 +189,31 @@ export function navigateFerry(){
     solved('hoist')
     action('chapter')
     inspect('brass')
-    turn('left',2)
+    turn('right')
+    look('salvage')
+    action('back')
+    turn('right')
     look('waybill')
     action('back')
-    turn('right',2)
+    turn('right')
+    look('kettle')
+    station('steam')
+    action('back')
+    turn('left',2)
+    look('aid')
+    station('sling')
+    action('back')
+    turn('left')
     look('kennel')
     key('FOG')
     solved('kennel')
     inspect('dog')
     inspect('handle')
+    turn('right')
+    look('aid')
+    station('pack')
+    action('back')
+    turn('left')
     look('pump')
     for(const tap of ['fill5','to3','drain3','to3','fill5','to3','prime']) key(tap)
     solved('pump')
@@ -154,12 +221,22 @@ export function navigateFerry(){
     turn('left')
     look('weights')
     action('back')
+    if(rescue){
+        look('letter')
+        action('back')
+    }
+    assert(state().journal.filter(id=>id.startsWith('voice-')).length===3,'Lost transmission')
     turn('right')
     look('raft')
     for(const kg of [64,32,4,2,1]) key(kg)
     key('launch')
     solved('raft')
-    assert(document.querySelector('article h2').textContent==='ALL ABOARD','Ending')
+    const ending=document.querySelector('article h2').textContent
+    assert(ending===(rescue?'ALL ABOARD':'ONE LIGHT'),'Ending')
+    action('journal')
+    assert(document.querySelector('.journal').innerText.includes('Launched'),'Last journal entry')
+    action('journal')
+    assert(document.querySelector('article h2').textContent===ending,'Ending lost on close')
     assert(list.length===3,'No scores')
-    return {checks,list}
+    return {checks,list,ending}
 }

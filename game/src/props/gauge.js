@@ -20,4 +20,5 @@ export function aneroid(p,x,y,z){
     }))
     box(o,-9,6,10,2,25,2,'black').rotation.z=.98
     disc(o,0,0,12,3,3,'brass')
+    return o
 }

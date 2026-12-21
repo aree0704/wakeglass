@@ -1,0 +1,123 @@
+.journal{
+    background:linear-gradient(90deg,#dfbf88,#ffeecc 46%,#ceac77 50%,#ffeec9 54%,#efd5a4);
+    border:10px solid #613223;
+    color:#182d33;
+    width:1100px;
+    padding:24px;
+    border-radius:13px;
+    box-shadow:0 16px 64px #000c;
+}
+.journalHeading{
+    font:34px Type;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:2px solid #8a5037;
+    padding:5px 16px;
+}
+.journalHeading small{color:#6c3825}
+.pages{
+    display:grid;
+    height:470px;
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:1fr 1fr;
+    gap:12px 60px;
+    text-align:left;
+    font:24px/1.08 Hand;
+}
+.pages section{
+    padding:12px 5px;
+    border-bottom:1px dashed #845f42;
+    display:flex;
+    gap:14px;
+    overflow-y:auto;
+}
+.pages strong{font:bold 29px Hand;color:#80351d}
+.pages p{margin:4px 0}
+.sketch{
+    color:#274858;
+    width:72px;
+    flex-shrink:0;
+    height:80px;
+    transform:rotate(-7deg);
+}
+.journal button{
+    padding:9px 16px;
+    margin:14px 16px 0;
+    color:#ffe9bc;
+}
+.options{width:740px}
+.options h2{font-size:65px}
+.options .toggle{
+    width:100%;
+    margin:7px auto;
+    text-align:left;
+    font-size:22px;
+}
+.toggle b{float:right}
+.board>.settings{margin:0 15px 0 0}
+.quick{
+    border:none;
+    background:none;
+    padding:0;
+    text-align:left;
+}
+.quick small{margin-bottom:3px}
+.quick button{
+    margin-top:5px;
+    font:14px Mono;
+    letter-spacing:1.7px;
+    color:#f1cd8c;
+    padding:2px 9px;
+}
+.quick:hover{background:transparent}
+.paper.duty p:nth-child(2){text-decoration:line-through}
+.large .pages{font-size:28px}
+.large .paper p{font-size:24px}
+.large .notepane p{font-size:32px}
+.large .work p:not(.paper p){font-size:21px}
+.large .work,.large .notepane{
+    max-height:530px;
+    overflow-y:auto;
+}
+.large .notepane{width:490px;right:90px}
+.large .paper{width:500px}
+.large .alphabet{
+    font-size:21px;
+    line-height:1.1;
+    grid-template-columns:repeat(3,1fr);
+    gap:6px 10px;
+}
+.large .alphabet span{letter-spacing:0}
+.large .card p{margin:8px 0}
+.large .notepane{
+    padding:19px 25px;
+    transform:translateY(-50%);
+}
+.large .notepane h2{margin-bottom:11px}
+.large article button{padding:13px 17px}
+.large .options button{margin-block:7px}
+.large .paper{padding:20px 25px}
+.large .paper p{margin-top:9px}
+.large .pump{
+    width:455px;
+    padding:18px;
+}
+.large .pump button{padding:7px 12px}
+.large .pump .glass{height:144px}
+.large .pump .tanks{margin:5px auto}
+.large .pump p{margin-top:3px}
+.large .raft{padding:18px}
+.large .raft .display{margin:8px 0}
+.large .raft .masses button{padding:7px;height:55px}
+.large #toast,.large #tip{font-size:21px}
+.large article div,.large button:not(.track,.arrow,.item){font-size:20px}
+.large .toggle{font-size:24px}
+.still *{transition:none!important;animation:none!important}
+#toast.voice{
+    background:#092529f7;
+    border-left:5px solid #77ead9;
+    color:#c3fff1;
+    padding:16px 24px;
+    line-height:1.5;
+}

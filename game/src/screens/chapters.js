@@ -3,12 +3,13 @@ import {button} from '../ui/buttons.js'
 export function chapterBoard(list,photos,playing){
     return `
     <div class="board">
-      <small>WAKEGLASS    /    NORTH SEA    /    17 OCT 1976</small>
+      <small>WAKEGLASS    /    3 ROOMS    /    9 LOCKS    /    2 ENDINGS</small>
       <h2>Night crossing</h2>
       <div class="chapters">
         ${photos.map((photo,index)=>chapter(index,list,photo)).join('')}
       </div>
       ${playing?button('resume','↙ RESUME WATCH'):button('menu','↙ TITLE')}
+      ${button('options','OPTIONS','settings')}
       <span>★★★   Escape in 10 min without hints</span>
     </div>`
 }

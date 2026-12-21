@@ -1,6 +1,8 @@
-// DEAD AIR — a night ferry escape in three acts. Hand in the playable rooms and their browser captures.
+// Wakeglass follows the last radio operator on a sinking night ferry.
+// This entry hands in the three playable rooms, local assets and browser photographs.
+// Verify the game title and photograph count before copying files for the dossier.
 
-import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,8 +12,15 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
-const stills = readdirSync(join(here,"screenshots")).filter(name => /\.jpe?g$/i.test(name));
-if (stills.length < 3 || stills.length > 4) throw Error("Photograph three or four moments of play.");
+const ferryPage = join(here, 'game', 'index.html');
+if (!existsSync(ferryPage) || !/<title>\s*Wakeglass\b[^<]*<\/title>/i.test(readFileSync(ferryPage, 'utf8'))) {
+  throw new Error('Missing Wakeglass title in game/index.html');
+}
+const photographs = readdirSync(join(here, 'screenshots'), { withFileTypes: true })
+  .filter(file => file.isFile() && /\.(?:jpe?g|png)$/i.test(file.name));
+if (![3, 4].includes(photographs.length)) {
+  throw new Error('Wakeglass requires three or four browser photographs.');
+}
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });

@@ -1,5 +1,6 @@
 import {group,box,sign,bolts,hot} from '../engine/shapes.js'
 import {padlock} from './padlock.js'
+import {enamel} from '../materials/enameledPlate.js'
 export function signalLocker(p){
     const o=hot(group(p,-294,157,36),'locker','Clock locker',295)
     box(o,0,0,0,130,292,69,'blue',5)
@@ -17,11 +18,12 @@ export function signalLocker(p){
             box(door,59,s*93+i*6-13,5,81,3,5,'blue',1)
         }
     }
-    sign(door,60,47,3.3,88,23,'LOCKER  01','#ead7a3','#192624')
+    enamel(door,60,47,3.3,79,18,'LOCKER 01')
     sign(door,57,20,3.5,72,15,'H : M M','#293432','#f5dca1','Mono',true)
     box(door,95,-12,7,9,46,10,'iron',2)
     bolts(door,95,-12,13,5,37)
     const lock=padlock(door,87,-17,21)
+    sign(door,52,-58,4,54,15,'M. VALE','#dac293','#433220','Hand')
     box(o,41,-6,36,23,7,3,"aged")
     const shackle=lock.children[0]
     return open=>{

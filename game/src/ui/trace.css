@@ -61,3 +61,21 @@
     text-decoration-thickness:2px;
     text-underline-offset:3px;
 }
+.watch p:has(.tideCopy){text-decoration:none}
+.tideCopy{
+    display:block;
+    font:bold 35px/1.05 Hand;
+    transform:rotate(-4deg);
+    padding:4px 14px;
+}
+.tideCopy i{
+    display:inline-block;
+    border:3px solid #94321d;
+    border-radius:58% 45% 56% 41%;
+    color:#20323b;
+    margin:0 9px;
+    padding:0 11px;
+    font-style:normal;
+    transform:rotate(4deg);
+}
+.tideCopy i:last-child{transform:rotate(-5deg)}

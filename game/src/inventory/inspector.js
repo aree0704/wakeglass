@@ -9,7 +9,8 @@ export function inspector(s,spin){
     }
     const [title,...lines]=catalog[s.note]
     const card=s.note==='card'
-    if(s.note==="watch"&&s.flags.readTide) lines.splice(-1,1,"03.20   E 47   /   W 26")
+    if(s.note==="watch"&&s.flags.readTide) lines.splice(-1,1,
+        '<span class="tideCopy">03.20  <i>47</i> → <i>26</i></span>')
     el.innerHTML=`
       <section class="notepane ${s.note}">
         ${button('back','×','close')}

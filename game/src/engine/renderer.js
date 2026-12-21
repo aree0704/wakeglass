@@ -11,6 +11,7 @@ export function createRenderer(canvas){
     })
     const mask=new T.WebGLRenderTarget(1,1)
     const uniforms={
+        highContrast:{value:0},
         image:{value:target.texture},
         outlines:{value:mask.texture},
         depthMap:{value:target.depthTexture},
@@ -29,7 +30,8 @@ export function createRenderer(canvas){
         mask.setSize(w,h)
         uniforms.texel.value.set(1/w,1/h)
     }
-    function draw(scene,camera,hover){
+    function draw(scene,camera,hover,contrast=false){
+        uniforms.highContrast.value=contrast?1:0
         renderer.setRenderTarget(target)
         renderer.render(scene,camera)
         drawSilhouette(renderer,scene,camera,mask,hover)

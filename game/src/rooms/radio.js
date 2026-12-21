@@ -1,4 +1,5 @@
 import {headset} from "../props/headset.js"
+import {crewRoster} from '../props/crewRoster.js'
 import {curledLead} from "../props/cable.js"
 import {papers} from "../props/pencils.js"
 import {signalLocker} from '../props/locker.js'
@@ -30,7 +31,7 @@ export function radioRoom([front,right,back,left]){
     sign(front,297,226,7,126,19,'EMERGENCY','#801f11')
     pinboard(right,0,188,'tides','Tide table',['WATCH   E    W','02.10   19   44','03.20   47   26','04.30   26   39'])
     pinboard(left,0,188,'roster','Boat roster',['01   TERN','02   MOTH','03   GULL','------------','PASSENGERS  36','CREW         4'])
-    pinboard(back,0,184,"orders","Standing orders",["CLOCK  >  LOCKER","TIDE   >  RELAY","ROSTER >  RADIO"])
+    crewRoster(back)
     return (s,t)=>{
         locker(s.solved.includes('locker'))
         relay(s.solved.includes('cabinet'))

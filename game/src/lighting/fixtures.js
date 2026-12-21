@@ -29,6 +29,12 @@ export function hangLights(scene,env,accent){
     point(scene,-135,255,75,0x5affff,26000,340)
     point(scene,305,270,55,0xff1b05,34000,260)
     point(scene,-145,148,104,0xffab3c,12800,260)
+    if(accent===0x47ffff){
+        const desk=mount(scene,new T.SpotLight(0xffaa36,42000,215,.94,.65),-132,150,97)
+        mount(scene,desk.target,-103,95,114)
+        point(scene,2,295,80,0xffda88,5500,164)
+        point(scene,0,95,312,0x63a9bc,42000,530)
+    }
     point(scene,0,235,715,accent,125000,600)
     return {lamp,storm}
 }

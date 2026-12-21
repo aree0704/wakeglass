@@ -5,7 +5,15 @@ import {collect} from '../inventory/collect.js'
 import {combine} from '../inventory/combine.js'
 import {radioAction} from '../puzzles/radioActions.js'
 import {exposeInk} from '../puzzles/invisibleInk.js'
+import {stationAction} from '../puzzles/stations.js'
+import {logAction} from '../journal/record.js'
 export function act(s,action,value){
+    const result=applyAction(s,action,value)
+    logAction(s,action,value)
+    return result
+}
+function applyAction(s,action,value){
+    if(action==='station') return stationAction(s,value)
     if(action==='back'){
         if(s.pair) s.pair=false
         else if(s.note) s.note=''

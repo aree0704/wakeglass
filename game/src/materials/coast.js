@@ -41,10 +41,23 @@ export function seaChart(uv=false){
                 const [xx,yy]=marks[i+1]
                 stroke(c,x,y,xx,yy,'#93ffff',7)
                 const a=Math.atan2(yy-y,xx-x)
+                c.save()
+                c.setLineDash([])
                 for(const turn of [-.61,.61]){
                     const u=.5*(x+xx),v=.5*(y+yy)
-                    stroke(c,u,v,u-27*Math.cos(a+turn),v-27*Math.sin(a+turn),'#ddffff',7)
+                    stroke(c,u,v,u-36*Math.cos(a+turn),v-36*Math.sin(a+turn),'#ddffff',9)
                 }
+                const u=(x+xx)/2+41*Math.sin(a)
+                const v=(y+yy)/2-41*Math.cos(a)
+                c.beginPath()
+                c.arc(u,v,23,0,2*Math.PI)
+                c.fillStyle='#0b2931'
+                c.fill()
+                c.lineWidth=3
+                c.strokeStyle='#b4ffff'
+                c.stroke()
+                ink(c,i+1,u,v+1,34,'#f4ffff','Mono')
+                c.restore()
             }
             c.setLineDash([])
         }

@@ -4,6 +4,12 @@ import {sign,box} from '../engine/shapes.js'
 import {shelf} from '../props/shelf.js'
 import {cableRun,conduit} from '../props/conduits.js'
 import {beacon} from '../props/lamp.js'
+import {barometer} from '../props/barometer.js'
+import {shipBell} from '../props/shipBell.js'
+import {flareCase} from '../props/flareCase.js'
+import {firstAid} from '../props/firstAid.js'
+import {galleyKettle} from '../props/galleyKettle.js'
+import {stowawayNote} from '../props/stowawayNote.js'
 export function fitSides([front,right,back,left],index){
     bulkheadDoor(back,124,['CHART ROOM','CARGO HOLD','ENGINE ROOM'][index])
     aneroid(back,-134,198,17)
@@ -15,8 +21,17 @@ export function fitSides([front,right,back,left],index){
         box(wall,-131,86,17,81,30,29,'blue',3)
         sign(wall,-131,86,32,72,22,'FUSE')
     }
-    shelf(right,-140,178,26)
-    shelf(left,138,169,23)
-    aneroid(right,147,208,19)
+    if(index===0){
+        shelf(right,-140,178,26)
+        shelf(left,138,169,23)
+        barometer(right)
+    }else if(index===1){
+        shipBell(right)
+        flareCase(left)
+    }else{
+        firstAid(right)
+        galleyKettle(left)
+        stowawayNote(left)
+    }
     beacon(left,-142,182,31)
 }

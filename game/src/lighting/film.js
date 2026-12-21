@@ -4,6 +4,7 @@ uniform sampler2D image;
 uniform sampler2D outlines;
 uniform sampler2D depthMap;
 uniform vec2 texel;
+uniform float highContrast;
 varying vec2 uv0;
 `+ambientContact+`
 float mask(vec2 offset){
@@ -21,7 +22,7 @@ void main(){
     for(int i=0;i<8;i++){
         float a=float(i)*.785398;
         vec2 dir=vec2(cos(a),sin(a));
-        outside=max(outside,mask(dir*3.));
+        outside=max(outside,mask(dir*(3.+3.*highContrast)));
         mean+=colorAt(uv0+dir*texel*.88)*.125;
         bloom+=max(vec3(0.),colorAt(uv0+dir*texel*5.)-.77)*.042;
         bloom+=max(vec3(0.),colorAt(uv0+dir*texel*12.)-.77)*.024;
@@ -31,7 +32,8 @@ void main(){
     col=col*(2.51*col+.03)/(col*(2.43*col+.59)+.14);
     col=pow(max(vec3(0.),col),vec3(.49));
     col+=.035*(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.54)-.5);
-    col=mix(col,vec3(1.,.83,.39),max(0.,outside-inside));
+    vec3 highlight=mix(vec3(1.,.83,.39),vec3(.19,1.,1.),highContrast);
+    col=mix(col,highlight,max(0.,outside-inside));
     gl_FragColor=vec4(col,1.);
 }
 `

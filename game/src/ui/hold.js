@@ -8,7 +8,7 @@ export function cratePanel(s){
     <div class="crates">
       ${['SUN','FOG','SALT'].map(n=>key(n)).join('')}
     </div>
-    <p>${s.flags.manifest?'OIL ← DOG → MAIL':'Consult the waybill aft.'}</p>`
+    <p>${s.flags.steam?'Oil lies left of Buoy. Mail lies right.':'Consult the waybill aft.'}</p>`
 }
 export function pumpPanel(s){
     return `

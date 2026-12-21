@@ -6,6 +6,7 @@ import {transmitter} from './tuner.js'
 import {readings} from '../clues/wallNotes.js'
 import {button,sweep} from './buttons.js'
 import {catalog} from '../inventory/catalog.js'
+import {stationPanel} from './stations.js'
 export function focusPanel(s){
     const id=s.target
     if(!id) return ''
@@ -16,6 +17,7 @@ export function focusPanel(s){
     else if(clue){
         const [title,...lines]=clue
         content='<h2>'+title+'</h2>'+lines.map(t=>'<p>'+t+'</p>').join('')
+        content+=stationPanel(s)
         if(id==='roster'){
             if(s.reveal) content+='<div class="hiddenInk">'+catalog.dispatch.slice(1).join(' ')+'</div>'
             else content+=sweep(s)

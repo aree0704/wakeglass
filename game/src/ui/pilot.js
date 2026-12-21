@@ -5,8 +5,8 @@ export function chartPanel(s){
     <h2>North Pass</h2>
     ${s.flags.route?`
         <div class="trace">UV  •  ROUTE FOUND</div>
-        <p>Three legs from the dock. Record each heading on the compass.</p>
-        <p>Then match the depth at each arrival.</p>
+        <p>Start at DOCK. Follow the arrows in order.</p>
+        <p>Check the pilot’s correction to starboard before steering.</p>
         ${button('back','PLOT COURSE →','submit')}`
         :'<p>Security ink. Use the purser’s torch to trace a passage through the reef.</p>'+sweep(s)}`
 }

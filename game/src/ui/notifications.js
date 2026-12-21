@@ -1,9 +1,10 @@
 let timer
-export function notify(message){
+export function notify(message,voice=false){
     clearTimeout(timer)
     const el=document.querySelector('#toast')
+    el.classList.toggle('voice',voice)
     el.textContent=message||''
-    if(message) timer=setTimeout(()=>el.textContent='',4400)
+    if(message) timer=setTimeout(()=>el.textContent='',voice?10500:6500)
 }
 export function tooltip(event,target,scale){
     const tip=document.querySelector('#tip')

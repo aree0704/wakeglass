@@ -6,6 +6,8 @@ export function thumbnails(display,getRoom,count){
     display.resize(480,270)
     return Array.from({length:count},(_,i)=>{
         const room=getRoom(i)
+        view.move(0,null,true,i)
+        view.step(1,0)
         room.update(startChapter(i),0,true)
         room.lamp.shadow.needsUpdate=true
         display.draw(room.scene,view.camera,null)

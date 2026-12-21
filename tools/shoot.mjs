@@ -103,6 +103,29 @@ async function photograph(shot){
 }
 try{
     await connect()
+    if(process.argv.includes('compare')){
+        for(const shot of shots){
+            const first=readFileSync('/tmp/v1-'+shot.name).toString('base64')
+            const second=readFileSync('screenshots/'+shot.name).toString('base64')
+            const data=await evaluate(`(async()=>{
+                const c=document.createElement("canvas")
+                c.width=1536
+                c.height=480
+                const ctx=c.getContext("2d")
+                ctx.imageSmoothingQuality="high"
+                let x=0
+                for(const source of ["${first}","${second}"]){
+                    const image=new Image()
+                    image.src="data:image/jpeg;base64,"+source
+                    await image.decode()
+                    ctx.drawImage(image,x,24,768,432)
+                    x+=768
+                }
+                return c.toDataURL().split(",")[1]
+            })()`)
+            writeFileSync('/tmp/wake-pair-'+shot.name[0]+'.png',Buffer.from(data,'base64'))
+        }
+    }
     if(process.argv.includes("live")) await smoke(request,evaluate,visit)
     if(process.argv.includes("preview")){
         for(const name of process.argv.slice(3)){
@@ -112,10 +135,16 @@ try{
         }
     }
     if(process.argv.includes("test")){
-        for(const width of [1280,1600,1920]){
+        for(const width of [1600,1280,1920]){
             await request("Emulation.setDeviceMetricsOverride",{width,height:width*9/16,deviceScaleFactor:1,mobile:false})
             await visit("?playtest="+width)
-            console.log(width,await evaluate("("+navigateFerry.toString()+")()"))
+            console.log(width,await evaluate("("+navigateFerry.toString()+")(true)"))
+            await evaluate('localStorage.removeItem("wakeglass.test.options")')
+            if(width===1280){
+                await visit("?playtest=without-note")
+                console.log(width,await evaluate("("+navigateFerry.toString()+")(false)"))
+                await evaluate('localStorage.removeItem("wakeglass.test.options")')
+            }
         }
     }
     for(const shot of shots){
