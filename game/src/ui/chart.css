@@ -1,0 +1,66 @@
+.work.chart{
+    width:315px;
+    left:auto;
+    right:36px;
+    text-align:left;
+    font:22px/1.3 Type;
+}
+.chart h2{margin:18px 0}
+.chart p{margin-bottom:16px}
+.trace{
+    font:19px Mono;
+    background:#043546;
+    color:#9bfff8;
+    padding:10px;
+    border:1px solid;
+    box-shadow:0 0 18px #4bfff884;
+}
+.rose{
+    background:radial-gradient(#f1d8a0,#be8c4d 60%,#492712 63%,#c39441);
+    width:228px;
+    height:228px;
+    margin:15px auto;
+    border:6px double #ffda91;
+    border-radius:50%;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    align-items:center;
+}
+.rose button:first-child,.rose button:last-child{grid-column:2}
+.rose button:nth-child(2){grid-column:1}
+.rose button:nth-child(3){grid-column:3}
+.rose button{border-radius:40px;font-size:23px}
+.tracks{
+    display:flex;
+    justify-content:space-evenly;
+    padding:16px;
+}
+.work .track{
+    position:relative;
+    height:232px;
+    width:50px;
+    background:linear-gradient(90deg,#74674a 13%,#0a171a 20% 80%,#837552 90%);
+}
+.track i{
+    position:absolute;
+    width:78px;
+    left:-15px;
+    border-radius:8px;
+    background:linear-gradient(#c55b32,#801c11);
+    font:26px Mono;
+    box-shadow:0 7px 6px #0008;
+    transition:bottom .25s;
+}
+.flags{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    margin:18px;
+}
+.flags .flag{
+    height:82px;
+    border-left:7px solid #e0b673;
+}
+.Red{background:#9a2118}
+.Blue{background:#225499}
+.Gold{background:#ebae36;color:#111}
+.White{background:#f8f5dc;color:#111}

@@ -1,0 +1,63 @@
+.sweepLight{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    background:
+        radial-gradient(ellipse 380px 225px at var(--uvx,43%) var(--uvy,41%),#6ffeff52,transparent 96%),
+        linear-gradient(260deg,transparent 64%,#01091e45);
+    mix-blend-mode:screen;
+}
+#focus:has(.sweepLight){
+    background:none;
+}
+.knob{cursor:grab;touch-action:none}
+.knob:active{cursor:grabbing}
+.item.active{
+    border:2px solid #ffce7d;
+    background:linear-gradient(140deg,#4d5540,#2a3938);
+}
+.item.pair{
+    box-shadow:0 0 12px #ffdc7877;
+}
+.alphabet span{
+    letter-spacing:2px;
+    white-space:nowrap;
+}
+.uv:disabled{cursor:help}
+.work .tune button{
+    font-size:26px;
+}
+.paper .hiddenInk{
+    box-shadow:0 0 16px #019faf9c;
+}
+.paper.roster p:nth-child(2){text-decoration:line-through}
+.work .uv:not(:disabled){
+    color:#9cffff;
+    border-color:#47efdf;
+}
+.work:not(.radio) .submit{margin-top:10px}
+.watch .object{
+    position:relative;
+    text-align:left;
+}
+.watch .object::after{
+    content:"RELAY 02\A FUSE SET";
+    white-space:pre;
+    position:absolute;
+    right:24px;
+    top:22px;
+    transform:rotate(-11deg);
+    border:4px double;
+    padding:7px 11px;
+    color:#922e21cf;
+    font:21px/1.1 Type;
+    letter-spacing:1px;
+    text-align:center;
+    pointer-events:none;
+}
+.watch p:last-of-type{
+    color:#8c2c1c;
+    text-decoration:underline;
+    text-decoration-thickness:2px;
+    text-underline-offset:3px;
+}

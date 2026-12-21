@@ -1,0 +1,53 @@
+#menu:not(:empty){
+    pointer-events:auto;
+    display:grid;
+    place-content:center;
+    text-align:center;
+    background:radial-gradient(#081513a0,#041212eb);
+    backdrop-filter:blur(4px);
+}
+article{
+    width:870px;
+    padding:60px;
+    border-top:2px solid #e7bf79;
+    border-bottom:2px solid #e7bf79;
+    background:#071816dc;
+}
+article h2{
+    font:100px Type;
+    margin:30px 0 0;
+    color:#ffdc8d;
+}
+article p{
+    font:25px/1.35 Type;
+    margin:8px 0 25px;
+}
+article button{
+    padding:16px 28px;
+    margin:35px 8px;
+}
+.primary{
+    background:#ecc16c;
+    color:#152423;
+}
+.object canvas{
+    width:220px;
+    height:110px;
+    cursor:grab;
+    touch-action:none;
+}
+.object{
+    text-align:center;
+    background:#93754b22;
+    border:1px dashed #6b4d3455;
+}
+.object canvas:active{cursor:grabbing}
+#tip{
+    position:absolute;
+    pointer-events:none;
+    padding:6px 12px;
+    background:#0a1718;
+    border:1px solid #e5c577;
+    translate:12px -100%;
+}
+#tip:empty{display:none}

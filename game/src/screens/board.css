@@ -1,0 +1,60 @@
+.board{
+    width:1160px;
+    padding:20px;
+}
+.board>small{
+    font:18px Mono;
+    letter-spacing:5px;
+}
+.board h2{
+    font:70px Type;
+    margin:20px 0 8px;
+}
+.chapters{
+    display:flex;
+    justify-content:center;
+    gap:23px;
+    margin-bottom:24px;
+}
+.chapter{
+    padding:0 0 19px;
+    width:342px;
+    background:linear-gradient(135deg,#203938,#08181b);
+    border:2px solid #998658;
+    box-shadow:0 12px 32px #02080690;
+    overflow:hidden;
+}
+.chapter img{
+    display:block;
+    width:100%;
+    margin-bottom:16px;
+    border-bottom:2px solid #968256;
+}
+.chapter h3{
+    font:34px Type;
+    margin:13px 0 0;
+}
+.stars{
+    font:40px Arial,sans-serif;
+    color:#ffd071;
+    letter-spacing:7px;
+    text-shadow:0 1px 12px #e3982244;
+}
+.stars span{color:#798784}
+.result{
+    display:flex;
+    justify-content:space-around;
+    font:25px Mono;
+    padding:9px;
+    border-block:1px solid #aa90654f;
+    margin:10px 25px 14px;
+}
+.chapter strong{
+    color:#8fe3da;
+    letter-spacing:4px;
+    font-weight:normal;
+}
+.board>button{
+    padding:9px 23px;
+    margin-right:46px;
+}
