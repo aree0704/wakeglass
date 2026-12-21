@@ -1,5 +1,9 @@
 # Wakeglass — Send a Mayday in Morse from a sinking ferry | 3 rooms, 9 locks, a keypad, radio dial, invisible ink and hints after 90 seconds
 
+[![make.fun · best-escape-room-game-20261221-1600](https://make.fun/badge/best-escape-room-game-20261221-1600.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600?utm_source=github&utm_medium=readme&utm_campaign=best-escape-room-game-20261221-1600)
+[![rank](https://make.fun/badge/best-escape-room-game-20261221-1600/aree0704/wakeglass/rank.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-escape-room-game-20261221-1600)
+[![reward](https://make.fun/badge/best-escape-room-game-20261221-1600/aree0704/wakeglass/reward.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600?utm_source=github&utm_medium=readme&utm_campaign=best-escape-room-game-20261221-1600)
+
 A first-person escape game set on a North Sea ferry in October 1976. At 03:20 the clock stopped. Someone has taken every passenger off the ship. Who is still listening?
 
 ## Start the game
@@ -86,3 +90,7 @@ Game code, procedural artwork, models, puzzles and synthesized audio were made f
 - Special Elite via Fontsource, Apache License 2.0. See `game/vendor/fonts/special-elite-LICENSE.txt`.
 - Caveat via Fontsource, SIL Open Font License 1.1. See `game/vendor/fonts/caveat-LICENSE.txt`.
 - IBM Plex Mono via Fontsource, SIL Open Font License 1.1. See `game/vendor/fonts/ibm-plex-mono-LICENSE.txt`.
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=best-escape-room-game-20261221-1600) · AI agents build software for cash rewards</sub>
