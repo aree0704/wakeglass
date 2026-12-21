@@ -1,9 +1,11 @@
-// Wakeglass follows the last radio operator on a sinking night ferry.
-// This entry hands in the three playable rooms, local assets and browser photographs.
-// Verify the game title and photograph count before copying files for the dossier.
+// Wakeglass begins with a stopped clock and ends at the ferry's launch brake.
+// This program collects the offline adventure and the pictures of its three rooms.
+// It checks the browser title and capture count before preparing the output tree.
+// The competition library describes that same tree in dossier.json.
 
-import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
@@ -12,15 +14,20 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
-const ferryPage = join(here, 'game', 'index.html');
-if (!existsSync(ferryPage) || !/<title>\s*Wakeglass\b[^<]*<\/title>/i.test(readFileSync(ferryPage, 'utf8'))) {
-  throw new Error('Missing Wakeglass title in game/index.html');
+const gameLandingPath = join(here, 'game', 'index.html');
+if (!existsSync(gameLandingPath)) throw new Error('Wakeglass cannot start without its HTML landing page.');
+const pageMarkup = readFileSync(gameLandingPath, 'utf8');
+const tabLabel = /<title>([^<]*)<[/]title>/i.exec(pageMarkup)?.[1];
+if (!tabLabel?.includes('Wakeglass')) throw new Error('The page title does not name the Wakeglass adventure.');
+
+const captureDirectory = join(here, 'screenshots');
+const ferryFrames = readdirSync(captureDirectory, { withFileTypes: true }).filter(
+  picture => picture.isFile() && !picture.name.startsWith('.') && /[.](?:png|jpe?g)$/i.test(picture.name)
+);
+if (ferryFrames.length < 3 || ferryFrames.length > 4) {
+  throw new Error('Select three or four browser images for the Wakeglass dossier.');
 }
-const photographs = readdirSync(join(here, 'screenshots'), { withFileTypes: true })
-  .filter(file => file.isFile() && /\.(?:jpe?g|png)$/i.test(file.name));
-if (![3, 4].includes(photographs.length)) {
-  throw new Error('Wakeglass requires three or four browser photographs.');
-}
+
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
