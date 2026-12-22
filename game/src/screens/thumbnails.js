@@ -1,7 +1,7 @@
 import {helm} from '../camera/motion.js'
 import {startChapter} from '../progress/state.js'
 export function thumbnails(display,getRoom,count){
-    const view=helm()
+    const view=helm(480/270)
     view.step(1,0)
     display.resize(480,270)
     return Array.from({length:count},(_,i)=>{

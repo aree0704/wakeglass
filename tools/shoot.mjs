@@ -8,7 +8,7 @@ const profile=mkdtempSync('/tmp/wakeglass-')
 const server=spawn(process.execPath,['serve.ts','--port','8080'])
 const chrome=spawn(browserPath,[
     '--user-data-dir='+profile,'--no-sandbox','--enable-unsafe-swiftshader',
-    '--remote-debugging-port=9266','--window-size=1280,720','--disable-background-networking',
+    '--remote-debugging-port=9266','--window-size=1280,800','--disable-background-networking',
     '--disable-dev-shm-usage','--no-first-run','about:blank'
 ])
 chrome.stderr.on('data',b=>{
@@ -90,10 +90,11 @@ async function photograph(shot){
             const img=new Image()
             img.src="data:image/jpeg;base64,${data}"
             await img.decode()
+            if(img.width!==1280||img.height!==800) throw Error('Unexpected capture size')
             const c=document.createElement('canvas')
             c.width=768
             c.height=480
-            c.getContext('2d').drawImage(img,0,24,768,432)
+            c.getContext('2d').drawImage(img,0,0,768,480)
             return c.toDataURL().split(',')[1]
         })()`)
         writeFileSync('/tmp/wake-'+shot.name[0]+'.png',Buffer.from(preview,'base64'))
@@ -105,7 +106,7 @@ try{
     await connect()
     if(process.argv.includes('compare')){
         for(const shot of shots){
-            const first=readFileSync('/tmp/v1-'+shot.name).toString('base64')
+            const first=readFileSync('/tmp/v4-'+shot.name).toString('base64')
             const second=readFileSync('screenshots/'+shot.name).toString('base64')
             const data=await evaluate(`(async()=>{
                 const c=document.createElement("canvas")
@@ -118,7 +119,8 @@ try{
                     const image=new Image()
                     image.src="data:image/jpeg;base64,"+source
                     await image.decode()
-                    ctx.drawImage(image,x,24,768,432)
+                    const height=image.height*768/image.width
+                    ctx.drawImage(image,x,(480-height)/2,768,height)
                     x+=768
                 }
                 return c.toDataURL().split(",")[1]
@@ -126,26 +128,41 @@ try{
             writeFileSync('/tmp/wake-pair-'+shot.name[0]+'.png',Buffer.from(data,'base64'))
         }
     }
-    if(process.argv.includes("live")) await smoke(request,evaluate,visit)
+    if(process.argv.includes("live")){
+        await request("Emulation.setDeviceMetricsOverride",{width:1280,height:720,deviceScaleFactor:1,mobile:false})
+        await smoke(request,evaluate,visit)
+        await request("Emulation.clearDeviceMetricsOverride")
+    }
     if(process.argv.includes("preview")){
         for(const name of process.argv.slice(3)){
             await visit("?shot="+name+"&seed=1976")
-            const {data}=await request("Page.captureScreenshot",{format:"jpeg",quality:88,clip:{x:0,y:0,width:1280,height:720,scale:.6}})
+            const {data}=await request("Page.captureScreenshot",{format:"jpeg",quality:88,clip:{x:0,y:0,width:1280,height:800,scale:.6}})
             writeFileSync("/tmp/wake-"+name+".png",Buffer.from(data,"base64"))
         }
     }
     if(process.argv.includes("test")){
-        for(const width of [1600,1280,1920]){
-            await request("Emulation.setDeviceMetricsOverride",{width,height:width*9/16,deviceScaleFactor:1,mobile:false})
-            await visit("?playtest="+width)
-            console.log(width,await evaluate("("+navigateFerry.toString()+")(true)"))
+        for(const [width,height] of [[1600,900],[1280,720],[1280,800],[1920,1080]]){
+            const size=width+'x'+height
+            await request("Emulation.setDeviceMetricsOverride",{width,height,deviceScaleFactor:1,mobile:false})
+            await visit("?playtest="+size)
+            const fills=await evaluate(`(()=>{
+                const canvas=document.querySelector('#deck')
+                const box=canvas.getBoundingClientRect()
+                const camera=testDeck.camera
+                return box.width===innerWidth&&box.height===innerHeight&&
+                    canvas.width===innerWidth&&canvas.height===innerHeight&&
+                    camera.fov===47&&camera.aspect===innerWidth/innerHeight
+            })()`)
+            if(!fills) throw Error('Stage or camera mismatch at '+size)
+            console.log(size,await evaluate("("+navigateFerry.toString()+")(true)"))
             await evaluate('localStorage.removeItem("wakeglass.test.options")')
             if(width===1280){
                 await visit("?playtest=without-note")
-                console.log(width,await evaluate("("+navigateFerry.toString()+")(false)"))
+                console.log(size,await evaluate("("+navigateFerry.toString()+")(false)"))
                 await evaluate('localStorage.removeItem("wakeglass.test.options")')
             }
         }
+        await request("Emulation.clearDeviceMetricsOverride")
     }
     for(const shot of shots){
         if(process.argv.length>2&&!process.argv.includes(shot.name[0])) continue

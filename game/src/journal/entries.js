@@ -6,7 +6,7 @@ export function entry(id){
     if(id.startsWith('voice-')) return voices[id.slice(6)]
     if(id.startsWith('sea')){
         const [room,i]=id.slice(3).split('-').map(Number)
-        return [levels[i+1]+' • '+['Radio','Chart','Hold'][room],changes[room][i].note]
+        return [levels[i+1]+' • '+['Radio','Chart','Hold'][room],changes[room][i]]
     }
     return observations[id]||catalog[id]||readings[id]||[id,'']
 }

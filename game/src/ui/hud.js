@@ -2,7 +2,7 @@ import {itemName} from '../inventory/catalog.js'
 import {icon} from '../inventory/icons.js'
 import {totals,lockList} from './manifest.js'
 import {chain} from './chain.js'
-import {levels,changes,stageOf,remaining,shorted} from '../sea/stages.js'
+import {levels,stageOf,remaining,shorted} from '../sea/stages.js'
 import {observed} from '../journal/seaLog.js'
 import {button} from './buttons.js'
 const titles=['RADIO ROOM','CHART ROOM','CARGO HOLD']
@@ -14,35 +14,14 @@ function countdown(seconds){
 export function refreshClocks(s){
     const hint=document.querySelector('[data-action="hint"]')
     hint.disabled=s.stalled<90
-    hint.textContent=hint.disabled?
-        '✧ HINT wakes after\n90 s stalled · '+countdown(Math.ceil(90-s.stalled)):
-        '✧ HINT [H] ·\nstalled '+countdown(Math.floor(s.stalled))
-    document.querySelector('#rise').textContent=stageOf(s)===3?'high water':'next rise '+countdown(remaining(s))
-}
-function seaGauge(s){
-    const stage=stageOf(s)
-    const history=observed(s)
-    const flush=s.room===0&&!stage&&s.flags.torch&&!s.flags.scrap
-    const rows=changes[s.room].map(({label},index)=>{
-        const seen=index<history
-        const state=seen?'revealed':index===stage?'coming':'later'
-        return `<div class="riseRow ${state}"><i>${seen?'✓':index===stage?'›':'·'}</i>${label}</div>`
-    })
-    return `<aside class="seaGauge">
-        <small>WHAT EACH RISE REVEALS</small>
-        <div class="seaLine">
-          ${levels[stage]}
-          <div class="bars">${levels.map((_,i)=>'<i class="'+(i<=stage?'wet':'')+'"></i>').join('')}</div>
-          <span id="rise"></span>
-        </div>
-        ${rows.join('')}
-        <div class="price">${shorted(s)?'RELAY SHORTED':stage===3?'No time limit':'a wrong code lets more in'}</div>
-        ${flush?button('sea','Open scupper','flush','data-value="flush"'):''}
-      </aside>`
+    hint.textContent=hint.disabled?'✧ HINT in '+countdown(Math.ceil(90-s.stalled)):'✧ HINT  [H]'
+    document.querySelector('#rise').textContent=stageOf(s)===3?'At high water':'Next rise '+countdown(remaining(s))
 }
 export function drawHud(s){
+    const stage=stageOf(s)
     const root=document.querySelector('#hud')
     root.className=s.target||s.note?'near':''
+    const flush=s.room===0&&!stage&&s.flags.torch&&!s.flags.scrap
     root.innerHTML=`
       <header>
         <div class="watch">
@@ -55,7 +34,20 @@ export function drawHud(s){
         </div>
         <div class="lockList">${lockList(s)}</div>
       </header>
-      ${seaGauge(s)}
+      <aside class="seaGauge">
+        <small>THE SEA IN THE ROOM</small>
+        <div class="seaLine">
+          <svg viewBox="0 0 48 26" width="43" height="24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M1 5q6 -5 12 0t12 0t12 0t11 0M1 13q6 -5 12 0t12 0t12 0t11 0M1 21q6 -5 12 0t12 0t12 0t11 0"/>
+          </svg>
+          ${levels[stage]}
+          <div class="bars">${levels.map((_,i)=>'<i class="'+(i<=stage?'wet':'')+'"></i>').join('')}</div>
+        </div>
+        <div id="rise"></div>
+        <div class="price">${stage===3?'No time limit':'Wrong code = +1 rise'}</div>
+        ${flush?button('sea','Open scupper','flush','data-value="flush"'):''}
+        ${shorted(s)?'<small>RELAY SHORTED</small>':''}
+      </aside>
       <button class="arrow" style="left:14px" data-action="left">❮<small>A</small></button>
       <button class="arrow" style="right:14px" data-action="right">❯<small>D</small></button>
       <footer>

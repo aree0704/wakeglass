@@ -1,7 +1,9 @@
 import * as T from '../../vendor/three.module.min.js'
 import {viewpoint} from './position.js'
-export function helm(){
-    const camera=new T.PerspectiveCamera(47,16/9,2,1600)
+import {stageHeight} from '../engine/resolution.js'
+export function helm(fixedAspect){
+    const aspect=()=>fixedAspect??1280/stageHeight()
+    const camera=new T.PerspectiveCamera(47,aspect(),2,1600)
     let last=viewpoint(0),next=last,time=1
     let yaw=last.yaw,pitch=last.pitch
     function move(wall,target,instant,room){
@@ -10,6 +12,11 @@ export function helm(){
         time=instant?1:0
     }
     function step(dt,t){
+        const ratio=aspect()
+        if(camera.aspect!==ratio){
+            camera.aspect=ratio
+            camera.updateProjectionMatrix()
+        }
         time=Math.min(1,time+dt*1.55)
         const k=1+(time-1)**2*(1.53*time-1)
         camera.position.lerpVectors(last.position,next.position,k)

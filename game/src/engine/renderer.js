@@ -9,14 +9,12 @@ export function createRenderer(canvas){
         type:renderer.extensions.has('EXT_color_buffer_float')?T.HalfFloatType:T.UnsignedByteType,
         depthTexture:new T.DepthTexture(1,1)
     })
-    // The silhouette is a union of white shapes. Only edge coverage matters.
-    const mask=new T.WebGLRenderTarget(1,1,{samples:4,depthBuffer:false})
+    const mask=new T.WebGLRenderTarget(1,1)
     const uniforms={
         deckFromView:{value:new T.Matrix4()},
         clipFromDeck:{value:new T.Matrix4()},
         sea:{value:new T.Vector3(-1,0,0)},
         highContrast:{value:0},
-        hovered:{value:false},
         image:{value:target.texture},
         outlines:{value:mask.texture},
         depthMap:{value:target.depthTexture},
@@ -37,13 +35,12 @@ export function createRenderer(canvas){
     }
     function draw(scene,camera,hover,contrast=false){
         uniforms.highContrast.value=contrast?1:0
-        uniforms.hovered.value=!!hover
         renderer.setRenderTarget(target)
         renderer.render(scene,camera)
         uniforms.deckFromView.value.copy(camera.matrixWorld)
         uniforms.clipFromDeck.value.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)
         uniforms.sea.value.copy(scene.userData.sea)
-        if(hover) drawSilhouette(renderer,scene,camera,mask,hover)
+        drawSilhouette(renderer,scene,camera,mask,hover)
         renderer.setRenderTarget(null)
         renderer.render(quad,screen)
     }

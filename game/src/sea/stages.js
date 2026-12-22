@@ -2,46 +2,19 @@ export const levels=['DRY','ANKLE','SHIN','KNEE']
 export const interval=240
 export const changes=[
     [
-        {
-            label:'Page floats → Vale’s log',
-            note:'A page floats out from under the locker. Fit it to Vale’s log.'
-        },
-        {
-            label:'Lit chart → E then W',
-            note:'The lamp swings onto the starboard chart. Read EAST first, then WEST.'
-        },
-        {
-            label:'Short → upper circuit',
-            note:'The lower relay shorts out. Switch to the upper circuit at the relay or radio.'
-        }
+        'A page floats out from under the locker. Fit it to Vale’s log.',
+        'The lamp swings onto the starboard chart. Read EAST first, then WEST.',
+        'The lower relay shorts out. Switch to the upper circuit at the relay or radio.'
     ],
     [
-        {
-            label:'Salt clears → steer east',
-            note:'The sea washes salt from a plate. North Pass uses the EAST correction.'
-        },
-        {
-            label:'Wet plate → Bell 3 fm',
-            note:'A number shows through the damp depth plate. Bell buoy marks three fathoms.'
-        },
-        {
-            label:'Flood → port flare case',
-            note:'The flag locker floods. The dry halyard is in the port flare case.'
-        }
+        'The sea washes salt from a plate. North Pass uses the EAST correction.',
+        'A number shows through the damp depth plate. Bell buoy marks three fathoms.',
+        'The flag locker floods. The dry halyard is in the port flare case.'
     ],
     [
-        {
-            label:'Oil left → mail right',
-            note:'Oil beads on the left crate. Mail must be to the right of the dog.'
-        },
-        {
-            label:'Tracks → letter to port',
-            note:'Wet footprints point to a folded letter on the port crates.'
-        },
-        {
-            label:'Red line → 4 litres',
-            note:'A red mark appears on the large primer cylinder. Stop at four litres.'
-        }
+        'Oil beads on the left crate. Mail must be to the right of the dog.',
+        'Wet footprints point to a folded letter on the port crates.',
+        'A red mark appears on the large primer cylinder. Stop at four litres.'
     ]
 ]
 export function stageOf(s){
@@ -59,7 +32,7 @@ export function surge(s){
         s.items.push('scrap')
         s.journal.push('scrap')
     }
-    return changes[s.room][old].note
+    return changes[s.room][old]
 }
 export function shorted(s){
     return s.room===0&&stageOf(s)===3&&!s.flags.upper

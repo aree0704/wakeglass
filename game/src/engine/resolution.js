@@ -1,11 +1,16 @@
+export function stageHeight(){
+    return Math.min(800,Math.max(720,1280*innerHeight/innerWidth))
+}
 export function resolutionGovernor(display){
     let quality=1
     let slow=0,fast=0
     function fit(){
-        const scale=Math.min(innerWidth/1280,innerHeight/720)
+        const tall=stageHeight()
+        const scale=Math.min(innerWidth/1280,innerHeight/tall)
+        document.body.style.setProperty('--tall',tall+'px')
         document.body.style.setProperty('--scale',scale)
-        const height=Math.round(720*scale*quality)
-        display.resize(Math.round(height*16/9),height)
+        const height=Math.round(tall*scale*quality)
+        display.resize(Math.round(height*1280/tall),height)
         return scale
     }
     function sample(dt){

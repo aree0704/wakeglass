@@ -112,10 +112,10 @@ Three.js surrounds the standing point with procedural steel, timber, linoleum, p
 
 ## Reproduction
 
-- `node tools/shoot.mjs` launches a temporary headless Chromium profile, starts the local server and writes four 1280×720 JPEGs from `shots.json`. Stop other servers on ports 8080 and 9266 first. Adjust the Chromium executable path in the script for another installation.
+- `node tools/shoot.mjs` launches a temporary headless Chromium profile, starts the local server and writes four 1280×800 JPEGs from `shots.json`. Stop other servers on ports 8080 and 9266 first. Adjust the Chromium executable path in the script for another installation.
 - The four queries replay real game actions with a fixed seed, simulation time and camera. In order they show shin-deep water, the relay with its watch log, the final dash of MAYDAY with the deduction page and the blacklight chart. The last two filenames are retained from the previous revision. Shot mode leaves saved progress intact.
 - `node tools/journal-test.mjs` checks the route, all hint tiers, transmissions, journal capacity, water thresholds, wrong settings and the immediate scupper route.
-- `node tools/shoot.mjs test` runs the browser controls in `tools/playtest.mjs` at 1280×720, 1600×900 and 1920×1080. It exercises both endings at 1280 and enlarged text at 1600. The test clock can advance without waiting between interactions.
+- `node tools/shoot.mjs test` runs the browser controls in `tools/playtest.mjs` at 1280×720, 1280×800, 1600×900 and 1920×1080. It exercises both endings at 1280 and enlarged text at 1600. The test clock can advance without waiting between interactions.
 - `node tools/shoot.mjs live` checks the live animation loop, pause, reload and controls.
 - `MAKEFUN_OUTPUT_DIR=out node main.ts` writes the game, captures and dossier. `bash tools/repeat.sh` compares checksums for two consecutive local outputs.
 
